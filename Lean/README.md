@@ -1,5 +1,8 @@
 # Lean verification of *Eight chambers and a hyperbolic tetrahedron*
 
+This project accompanies the [Hexagon paper](https://hexagonmath.org/2612.10892)
+on the Rational Simplex Problem of Cheeger and Simons.
+
 The main statements are in [EightChambers.lean](EightChambers.lean).
 The comparison result is imported with its proof. The application to
 the tetrahedron has geometric hypotheses, listed below.

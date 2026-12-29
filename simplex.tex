@@ -17,37 +17,52 @@
 \newcommand{\Qa}{\overline{\mathbb Q}}
 \newcommand{\src}[3]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/#1.lean\##2}{\texttt{#3}}}
 \newtheorem*{periodtest}{Comparison for one form}
-\hypersetup{pdfauthor={Alexander Kolpakov},pdftitle={Eight chambers and a hyperbolic tetrahedron}}
+\hypersetup{pdfauthor={Alexander Kolpakov},pdftitle={Eight chambers and a hyperbolic tetrahedron},
+pdfsubject={A counterexample to the Rational Simplex Problem of Cheeger and Simons}}
 \begin{document}
 \begin{center}
 {\LARGE\bfseries\color{ink} Eight chambers and a hyperbolic tetrahedron\par}
 \medskip
-Alexander Kolpakov\\[3pt]29 December 2026
+Alexander Kolpakov\\[3pt]29 December 2026\\[3pt]
+{\small\href{https://github.com/sashakolpakov/raional-simplex-geometric}{Source, Lean proofs and symbolic checks on GitHub}}
 \end{center}
 \begin{abstract}
-A spherical tetrahedron with dihedral angles of 90, 60, 60, 60, 60 and 144 degrees has a compact hyperbolic conjugate. We prove that its spherical volume fraction is irrational by considering eight chambers in real projective space. Six lunes account for the angle data. At the other embedding, the hyperbolic tetrahedron and a complex sphere give two periods with nonreal ratio. We derive the required comparison for one differential form from OpenAI's archimedean comparison theorem and give a short further argument for transcendence.
+The Rational Simplex Problem of Cheeger and Simons asks whether a
+spherical tetrahedron whose dihedral angles are rational multiples of
+$\pi$ must occupy a rational fraction of the three-sphere. We give a
+geometric counterexample. For the tetrahedron with dihedral angles
+$\pi/2,\pi/3,\pi/3,\pi/3,\pi/3,4\pi/5$, we prove that the volume
+fraction is irrational and then show that it is transcendental.
+Using eight projective chambers and OpenAI's archimedean comparison
+theorem, we show that rationality would force the periods of one
+differential form at the conjugate embedding to lie on a single real
+line. A compact hyperbolic tetrahedron and a complex sphere give two
+periods with nonreal ratio.
 \end{abstract}
 
-\section{A spherical tetrahedron}
-Cheeger and Simons~\cite[\S8]{CS} asked whether a geodesic tetrahedron
-in the unit $S^3$ with dihedral angles in $\pi\Q$ must occupy a
-rational fraction of the sphere. The paper communicated by Mark
-Lewko~\cite[Theorem 1.1 and Corollary 5.1]{L} gives a negative answer
-under its two stated hypotheses, with the explicit orthoscheme
-$60^\circ,108^\circ,60^\circ$. Here we revisit the question using a
-compact hyperbolic conjugate, in the spirit of Dupont and Sah~\cite{DS}.
+\section{The Rational Simplex Problem}
+Let $T$ be a geodesic tetrahedron in the unit $S^3$ with dihedral
+angles $\alpha_e$ at its edges $e$. Cheeger and Simons~\cite[\S8]{CS}
+asked whether $\alpha_e/\pi\in\Q$ for every edge implies
+$\Vol(T)/(2\pi^2)\in\Q$. Here $2\pi^2$ is the volume of $S^3$.
 
-\begin{theorem}
-The spherical tetrahedron with dihedral angles
-$(90,60,60,60,60,144)$ degrees in edge order $01,02,03,12,13,23$
-occupies an irrational fraction of the unit $S^3$.
+\begin{theorem}[A counterexample]
+The spherical tetrahedron $T$ with dihedral angles
+\[
+ \left(\frac{\pi}{2},\frac{\pi}{3},\frac{\pi}{3},
+       \frac{\pi}{3},\frac{\pi}{3},\frac{4\pi}{5}\right)
+ \quad\text{in edge order }01,02,03,12,13,23
+\]
+satisfies $\Vol(T)/(2\pi^2)\notin\Q$.
 \end{theorem}
 
-The point of keeping the hyperbolic tetrahedron is that its volume
-only has to be positive. Neither volume has to be evaluated.
-The input concerns the periods of one differential form, meaning
-its integrals over chains with rational coefficients and boundary on
-the four face planes.
+The paper communicated by Mark Lewko~\cite[Theorem 1.1 and Corollary 5.1]{L}
+gives a negative answer under its two stated hypotheses using the
+orthoscheme with essential angles $\pi/3,3\pi/5,\pi/3$.
+Our example has a compact hyperbolic conjugate, in the spirit of
+Dupont and Sah~\cite{DS}. We need only the positivity of its volume.
+The periods below are integrals of one form over rational chains
+with boundary on the four face planes.
 
 \begin{periodtest}
 For a smooth quadric $Q$ in $\PP^3$ and four planes, all defined
@@ -58,13 +73,10 @@ embedding are rational multiples of one nonzero period, then at
 another embedding they all lie on one real line through $0$ in $\C$.
 \end{periodtest}
 
-Section~4 derives this test from OpenAI's archimedean comparison
-theorem using the approach of Mares~\cite[\S4]{M}.
 Sections~2--3 adapt the chamber argument of \cite[\S3]{L} to the
 projective model of a simplex relative to a quadric~\cite[\S4]{G}.
-Passing to projective space identifies antipodal chambers. Six lunes
-then account for all the angle data. Section~5 gives the stronger
-conclusion of transcendence.
+Section~4 derives the test from OpenAI's archimedean comparison
+theorem following Mares~\cite[\S4]{M}. Section~5 proves transcendence.
 
 \newpage
 \section{Two real geometries}
@@ -82,8 +94,8 @@ With $t_i$ the scalar products with the four unit inward normals
 of Gram matrix $G$, the ambient quadratic form becomes $q$. The
 inequalities $t_i\ge0$ on $q=1$ at $+$ give the desired tetrahedron.
 Indeed the angle between faces $i,j$ has cosine $-G_{ij}$ and lies
-at the complementary edge. In particular $a_+=\cos 36^\circ$
-gives $144^\circ$ at edge $23$.
+at the complementary edge. In particular $a_+=\cos(\pi/5)$
+gives $4\pi/5$ at edge $23$.
 
 At $-$ every entry of $H$ is negative. Indeed its two diagonal
 blocks and its four cross entries are
@@ -94,7 +106,7 @@ blocks and its four cross entries are
 \]
 Thus $q<0$ on the closed simplex $\Delta=\{t_i\ge0,\ \sum t_i=1\}$.
 Radial projection to $q=-1$ gives a compact hyperbolic tetrahedron
-with last angle $72^\circ$. Write $V_+,V_->0$ for the two volumes.
+with angle $2\pi/5$ at edge $23$. Write $V_+,V_->0$ for the two volumes.
 
 \paragraph{A geometric criterion.}
 The same proof works for any rational-angle spherical tetrahedron
@@ -171,7 +183,8 @@ $C=B^{-1}\operatorname{diag}(i,1,1,1)$. On the unit $S^3$,
 $q(Cu)=1$ and the pullback of $\Omega$ is $\det C$ times the sphere
 volume form. The closed cycle $u\mapsto[Cu]$ thus has period
 $2\pi^2\det C$, purely imaginary and
-nonzero since $(\det C)^2=1/\det H_-<0$. This contradicts comparison.
+nonzero since $(\det C)^2=1/\det H_-<0$. Comparison therefore rules
+out $V_+/(2\pi^2)\in\Q$, giving the claimed counterexample.
 \hfill$\square$
 
 \newpage
@@ -235,7 +248,7 @@ We never apply $\sigma$ to a volume and identify the result with a
 volume at the other embedding.
 
 \newpage
-\section{The stronger conclusion}
+\section{Transcendence of the volume fraction}
 The same comparison theorem gives transcendence of $V_+/(2\pi^2)$.
 Use the ordered basis of cycles from Section~3. Write
 \[

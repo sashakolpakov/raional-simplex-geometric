@@ -11,6 +11,10 @@ import sympy as sp
 
 PAIRS = list(combinations(range(4), 2))
 SIGNS = [(1, *s) for s in product((1, -1), repeat=3)]
+# Angles divided by pi, in the manuscript's edge order 01, 02, 03, 12, 13, 23.
+EDGE_FRACTIONS = (sp.S.Half,) + (sp.Rational(1, 3),) * 4 + (sp.Rational(4, 5),)
+# Faces i and j meet at the complementary edge.
+FACE_FRACTIONS = EDGE_FRACTIONS[::-1]
 
 
 def test_two_quadratic_forms():
@@ -27,9 +31,10 @@ def test_two_quadratic_forms():
                    [1, 1, 1+2*a, 1],
                    [1, 1, 1, 1+2*a]])/(2*a)
     assert (G*H).applyfunc(sp.cancel) == sp.eye(4)
-    for sign, degrees in [(1, 144), (-1, 72)]:
+    for sign, fraction in [(1, EDGE_FRACTIONS[-1]), (-1, sp.Rational(2, 5))]:
         x = (1 + sign*sp.sqrt(5))/4
-        assert sp.simplify(sp.cos(degrees*sp.pi/180) + x) == 0
+        for (i, j), angle in zip(PAIRS, (fraction, *FACE_FRACTIONS[1:])):
+            assert sp.simplify(sp.cos(angle*sp.pi) + G[i, j].subs(a, x)) == 0
         assert all(sp.sympify(d).subs(a, x) > 0 for d in minors[:3])
         assert sign*minors[3].subs(a, x) > 0
         if sign < 0:
@@ -66,9 +71,8 @@ def test_chambers_lunes_and_vertex():
     corner = sp.Matrix([prod(s) for s in SIGNS])
     assert basis.T*corner == sp.eye(8)[:, 7]
     # Recover all eight chamber fractions from the angle periods and V.
-    angle_fractions = [sp.Rational(n, 180) for n in (144, 60, 60, 60, 60, 90)]
     x = sp.Symbol("V_over_pi_squared")
-    fractions = basis.T.inv()*sp.Matrix([1, *angle_fractions, x])
+    fractions = basis.T.inv()*sp.Matrix([1, *FACE_FRACTIONS, x])
     assert sum(fractions) == 1 and fractions[0] == x
     assert fractions.diff(x) == corner
 
@@ -81,6 +85,7 @@ def test_corner_boundary_signs():
             normals = -sp.diag(*s)[:, list(order)]
             inversions = sum(i > j for i, j in combinations(order, 2))
             assert normals.det() == -prod(s)*(-1)**inversions
+
 
 if __name__ == "__main__":
     if not __debug__:
