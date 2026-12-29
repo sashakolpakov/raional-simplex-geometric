@@ -62,6 +62,15 @@ Put $\phi=(1+\sqrt5)/2$. The face Gram matrix is
 Replacing $a_+$ by its conjugate $a_-$ changes the last angle to
 $2\pi/5$ and produces a compact tetrahedron $T_-$ in curvature $-1$.
 
+The use of hyperbolic conjugates goes back to Dupont and Sah~\cite{DS}.
+For the spherical orthoscheme obtained by quartering $T_+$ in Section~2,
+the negative conjugate determinant rules out scissors congruence to
+a rational lune~\cite[Theorem 11.19]{D}. If its volume fraction were
+rational, a rational lune would have the same volume and both Dehn
+invariants would vanish. Concluding scissors congruence from these
+equalities is the extra hypothesis in \cite[Corollary 11.20]{D}.
+We instead use the volume of the hyperbolic conjugate directly.
+
 The volume calculation was motivated by the formulas for symmetric
 spherical octahedra in \cite{AGM}. We derive both volumes directly
 from the Schl\"afli differential formula, including a short derivation
@@ -279,12 +288,14 @@ calculation, check references, draft the exposition, and generate and
 audit the accompanying Python code. The cited Lean sources concern the
 external transport result. The application here is a written proof.
 
-\begingroup\small\raggedright
-\begin{thebibliography}{7}\setlength{\itemsep}{1pt}
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
 \bibitem{AGM} N. V. Abrosimov, M. Godoy-Molina and A. D. Mednykh,
 \href{https://doi.org/10.1007/s10958-009-9531-y}{\emph{On the volume of a spherical octahedron with symmetries}}, 2009.
 \bibitem{CS} J. Cheeger and J. Simons, \emph{Differential characters and
 geometric invariants}, Lecture Notes in Mathematics 1167 (1985), 50--80.
+\bibitem{D} J. L. Dupont, \href{https://webusers.imj-prg.fr/~julien.marche/Ref_GL_GT/Dupont_Scissors_congruences.pdf}{\emph{Scissors congruences, group homology and characteristic classes}}, World Scientific, 2001, Chapter 11.
+\bibitem{DS} J. L. Dupont and C.-H. Sah, \emph{Three questions about simplices in spherical and hyperbolic 3-space}, The Gelfand Mathematical Seminars, 1996--1999, Birkh\"auser, 2000, 49--76.
 \bibitem{L} Communicated by M. Lewko,
 \href{https://hexagonmath.org/pdf/2612.01491v1}{\emph{The Rational Simplex Problem of Cheeger and Simons}},
 Hexagon 2612.01491v1, especially Theorem 1.1, Corollary 5.1 and \S6.
