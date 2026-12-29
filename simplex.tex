@@ -1,0 +1,409 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{13,76,99}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Kolpakov},pdftitle={An irrational spherical volume from three dilogarithms}]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Li}{\operatorname{Li}_2}
+\newcommand{\at}{\operatorname{arctanh}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\dd}{\mathrm d}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{inputthm}{Path transport}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\src}[2]{\href{https://github.com/maresb/degree-three-ramakrishnan/blob/519a5cc559930a0b5748609a90c366cbbbf5c9a2/DegreeThree/#1.lean}{\texttt{#2}}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} An irrational spherical volume\\[3pt]
+from three dilogarithms\par}
+\medskip
+Alexander Kolpakov\\[4pt] 28 December 2026
+\end{center}
+
+\begin{abstract}
+We give a direct proof of irrationality for the volume fraction of a
+spherical tetrahedron with rational dihedral angles. Its volume reduces
+by real integration to three dilogarithms at powers of a quartic unit.
+A multiplicative identity removes the logarithmic term at the real
+embedding. At a complex embedding the same three arguments have modulus
+one. These two features allow a short specialization of Mares's
+path transport argument using only two equations beyond the constant
+coordinates.
+\end{abstract}
+
+\section{The example and its relation to previous work}
+Cheeger and Simons~\cite[\S8]{CS} asked whether a spherical tetrahedron with all
+dihedral angles in $\pi\Q$ must occupy a rational fraction of $S^3$.
+The paper communicated by Lewko~\cite[Theorem 1.1 and Corollary 5.1]{L}
+already gives a negative answer under its two stated OpenAI inputs.
+In particular, it exhibits an orthoscheme with three right angles
+and remaining angles $60^\circ,108^\circ,60^\circ$.
+
+\begin{theorem}
+There is a nondegenerate geodesic tetrahedron $T$ in the unit $S^3$
+with dihedral angles, in edge order $01,02,03,12,13,23$,
+\[
+ \pi\left(\tfrac12,\tfrac13,\tfrac13,\tfrac13,\tfrac13,\tfrac45\right)
+ \qquad\text{and}\qquad
+ \frac{\Vol(T)}{2\pi^2}\notin\Q .
+\]
+\end{theorem}
+
+This example too follows from the classification in \cite{L} under
+its hypotheses. Indeed the two symmetries interchanging the normals
+in pairs $01$ and $23$ cut $T$ into four congruent orthoschemes.
+Their consecutive angles are $45^\circ,60^\circ,72^\circ$, and the
+Gram determinant $(1+\sqrt5)/16$ has a negative conjugate. Section~4
+checks this dissection for comparison.
+
+Our purpose is to give an explicit calculation and isolate the
+arithmetic input for this example. We adapt the rationality argument
+of Mares~\cite[\S4]{M}, using the path comparison results of
+OpenAI~\cite{O} in the form recorded in \cite{Lean}.
+Section~2 states the one deep input in terms of explicit triangular
+matrices. Taking that input as given, the remaining argument uses
+linear algebra, elementary algebra and calculus. In particular we derive
+the volume differential directly by a Gaussian integral.
+We make no claim of priority for the negative answer or the transport
+method.
+
+The proof separates two questions. Which combination of dilogarithms
+can we prove irrational after division by $\pi^2$? Section~3 gives a
+criterion and applies it to three powers of the same algebraic number.
+Why does that particular combination occur? Sections~4--7 start from
+the Gram matrix and evaluate the resulting integral, including its
+additive constant. These sections can be read first using the notation
+at the end of Section~3.
+\newpage
+
+\section{The transport input}
+Let $\tau=2\pi i$. Write
+$\Li(z)=-\int_0^1\log(1-tz)\,\dd t/t$ off $[1,\infty)$, using
+principal logarithms. For nonzero $z$ off that cut put
+\[
+ M(z)=\begin{pmatrix}
+ 1&0&0\\
+ \log(1-z)&\tau&0\\
+ -\Li(z)&\tau\log z&\tau^2
+ \end{pmatrix}.
+\]
+For a finite tuple $z=(z_j)$ of such points, let $P(z)$ be the direct
+sum of a scalar $1$ and the matrices $M(z_j)$. Assign degree zero to
+the scalar and degrees $0,1,2$ within each triple. Call a complex
+subspace rational if it is cut out by rational linear equations, and
+graded if it is stable under multiplying each degree $k$ by $t^k$
+for every $t\in\C^\times$.
+\begin{inputthm}
+Let $z_j$ be algebraic and let $z'_j$ be their images under one
+embedding of their number field into $\C$. Suppose both tuples consist
+of nonzero points off $[1,\infty)$. For a graded rational subspace $D$,
+\[
+ P(z)^{-1}D\ \text{rational}\quad\Longrightarrow\quad
+ P(z')^{-1}D\ \text{stable under complex conjugation}.
+\]
+\end{inputthm}
+
+\noindent\emph{Reduction to the cited results.}
+We detail this step because the matrices above keep only three rows
+of each path system. Use the paths of \cite[\S4]{M} from the unit tangent
+at zero to the $z_j$ on the punctured line, with letters
+$0=\dd t/t$, $1=\dd t/(t-1)$ and the latest letter on the left.
+In the full system the column for word $b$ is $\tau^{|b|}Vb$,
+truncated after length two, where $V$ is the series of regularized
+iterated integrals on the ray. Its coefficients at
+$\varnothing,0,1,01$ are $1,\log z_j,\log(1-z_j),-\Li(z_j)$.
+Thus the output rows $\varnothing,1,01$ involve only the corresponding
+input coordinates, by precisely $M(z_j)$.
+
+Let $\rho$ retain these coordinates and the scalar, so the full
+matrix $\widetilde P$ satisfies $\rho\widetilde P=P\rho$.
+Lift $D$ to $\rho^{-1}D$, still rational and graded. Its full pullback
+is $\rho^{-1}(P^{-1}D)$, rational at the first embedding.
+Extend the field embedding to an automorphism of $\C$.
+The full systems are conjugate by \texttt{blocks\_conjugate}
+of \cite{Lean}. Its path condition holds since $z_j,z'_j$ are nonzero
+and $1-z_j,1-z'_j$ avoid the nonpositive real axis.
+Apply \texttt{Q23.transport\_pre} there to the lifted
+space. In that source, being defined over $\Q$ means invariance under
+automorphisms of $\C$ fixing $\Q$. Rational equations give this
+invariance at the first embedding. At the second we need only invariance
+under complex conjugation, which descends immediately through the
+surjective real projection $\rho$ to $P(z')^{-1}D$. The transport
+concerns subspaces. No action on numerical period values is assumed.
+\newpage
+
+\section{Three dilogarithms}
+Suppose $0<s<1$ is algebraic, $m_j$ are positive integers and
+$n_j\in\mathbb Z$. Put $z_j=s^{m_j}$ and
+$H=\sum_j n_j\Li(z_j)$.
+\begin{lemma}
+Assume $\prod_j(1-z_j)^{n_jm_j}=1$. Suppose a conjugate $s'$ has
+modulus one, all $z'_j=(s')^{m_j}$ differ from $1$, and
+$\sum_j n_j\operatorname{Im}\Li(z'_j)\ne0$. Then $H/\pi^2$ is irrational.
+\end{lemma}
+\begin{proof}
+In the coordinates $(a,(a_j,b_j,c_j)_j)$ take the graded rational
+subspace $D$ defined by
+\[
+ a_j=a\quad(\text{all }j),\qquad
+ \sum_j n_jm_j b_j=0,\qquad \sum_j n_j c_j=0 .
+\]
+At the real embedding $\sum_j n_jm_j\log(1-z_j)=0$ by positivity.
+Since $\log z_j=m_j\log s$, matrix multiplication shows that
+$P(z)^{-1}D$ is defined by
+\[
+ a_j=a,\qquad \sum_j n_jm_j b_j=0,\qquad
+ \sum_j n_j c_j=a H/\tau^2 .
+\]
+Indeed the cross term in the final row is
+$\tau\log s\sum_j n_jm_j b_j$, which vanishes by the preceding row.
+If $H/\pi^2\in\Q$, then $H/\tau^2=-H/(4\pi^2)\in\Q$, so
+$P(z')^{-1}D$ is stable under conjugation by Section~2. It
+contains a vector with $a=1$ by pulling back the vector in $D$ with
+all constant entries one and all higher entries zero. Averaging this
+preimage with its complex conjugate gives a real vector in the same
+space with $a=1$. Its last equation is
+\[
+ \sum_j n_j\Li(z'_j)=
+ \tau\sum_j n_j\log(z'_j)b_j+\tau^2\sum_j n_j c_j .
+\]
+The right side is real since $|z'_j|=1$, a contradiction.
+\end{proof}
+
+Take $\phi=(1+\sqrt5)/2$, $w=\phi^{-1/2}$, $s=\phi(1-w)$,
+$m=(1,2,4)$ and $n=(8,-14,3)$. Then $s+s^{-1}=2\phi$ and
+$f(s)=0$ for $f(x)=x^4-2x^3-2x^2-2x+1$. The product in the lemma is
+$((1-s)^2(1+s)^4/(1+s^2)^3)^{-4}=1$, since the numerator inside
+the parentheses minus the denominator equals $2sf(s)$.
+
+The discriminant $2+2\sqrt5$ of $X^2-2\phi X+1$ has negative conjugate,
+so this quadratic is irreducible over $\Q(\sqrt5)$. Take
+$s'=e^{i\theta}$ with $\cos\theta=(1-\sqrt5)/2$ and
+$2\pi/3<\theta<3\pi/4$. The imaginary parts of $z'_j$ have signs
+$+,-,+$. For $0<t<1$, $-\arg(1-tz'_j)$ has the sign of
+$\operatorname{Im}z'_j$. The integral for $\Li$ therefore preserves
+these signs, so the
+weighted sum of imaginary parts is strictly positive.
+
+Put $\chi(x)=\sum_{k\ge0}x^{2k+1}/(2k+1)^2=\Li(x)-\Li(x^2)/4$
+for $0<x<1$. Thus $H=4K(s)$ with $K(s)=2\chi(s)-3\chi(s^2)$.
+It remains to prove
+\begin{equation}\label{volume}
+ \Vol(T)=11\pi^2/240-K(s)/30 .
+\end{equation}
+\newpage
+
+\section{From the spherical simplex to a real integral}
+For $0<a<1$ prescribe the Gram matrix of inward unit normals
+to faces opposite the four vertices by
+\[
+ N(a)=\begin{pmatrix}
+ 1&a&-1/2&-1/2\\ a&1&-1/2&-1/2\\
+ -1/2&-1/2&1&0\\ -1/2&-1/2&0&1
+ \end{pmatrix}.
+\]
+Its leading minors are $1,1-a^2,(1-a)(a+1/2),a(1-a)$, all positive.
+The normals $n_i$ are therefore a basis. Their nonnegative half-spaces
+cut out the spherical simplex $T(a)$ spanned by the normalized dual basis.
+It lies in an open hemisphere centered in the direction of the sum
+of the normals. The angle at edge $ij$ has cosine $-N_{kl}$ for the
+complementary pair $kl$. At $a_*=\phi/2=\cos(\pi/5)$ this gives
+exactly the stated angles. Take $T=T(a_*)$.
+
+For comparison with \cite{L}, specialize temporarily to $a=a_*$.
+The reflections swapping $n_0,n_1$ and $n_2,n_3$ commute and preserve
+the simplex. The sector where $n_3-n_2$ and $n_1-n_0$ have nonnegative
+pairing with the point has inward normals
+\[
+ (n_3-n_2)/\sqrt2,\quad n_2,\quad n_0,\quad
+ (n_1-n_0)/\sqrt{2(1-a_*)}.
+\]
+The other two inequalities are redundant. Consecutive products are
+$-1/\sqrt2,-1/2,-1/(2\phi)$ and all others vanish. This gives the
+angles and determinant in Section~1. The four sectors are congruent.
+
+For general $a$, let $g$ be standard Gaussian in $\R^4$ and $y_i=n_i\cdot g$.
+The direction of $g$ is uniform on $S^3$, so
+$V(a)=\Vol(T(a))=2\pi^2\Pr(y\ge0)$. The covariance is $N=N(a)$.
+As $a\downarrow0$, take the normals to be the rows of $N^{1/2}$.
+They converge and sum to zero in the limit since $N(0)$ annihilates
+the all-ones vector. The limiting event thus requires $y_0=0$,
+of probability zero. Hence $V(0+)=0$.
+
+Put $B=N^{-1}$. Differentiating the density
+$p_a(y)=(2\pi)^{-2}(\det N)^{-1/2}\exp(-y^TBy/2)$ and using
+$B'=-BN'B$ gives
+\[
+ \partial_a p_a=((By)_0(By)_1-B_{01})p_a
+ =\partial_{y_0}\partial_{y_1}p_a .
+\]
+Gaussian decay locally uniform in $a$ permits differentiation and two
+integrations by parts over the orthant. Only $y_0=y_1=0$ remains.
+There the marginal density is $1/(2\pi\sqrt{1-a^2})$. Completing the
+square gives conditional covariance for $(y_2,y_3)$ equal to
+$\left(\begin{smallmatrix}1+2a&-1\\-1&1+2a\end{smallmatrix}\right)/(2+2a)$.
+The correlation $r=-1/(1+2a)$ is the cosine between two unit projection
+directions of a standard planar Gaussian. Both projections are positive
+on a sector of angle $\pi-\arccos r$, so
+\[
+ V'(a)=\frac{2\pi^2}{2\pi\sqrt{1-a^2}}\frac{\pi-\arccos r}{2\pi}
+ =\frac{\arccos(1/(1+2a))}{2\sqrt{1-a^2}}.
+\]
+\newpage
+\section{A change of variable}
+Introduce $0<u<1$ by $a=u^2/(1-u^2+u^4)$, increasing from zero to
+one, and set
+\[
+ J(a,u)=\frac14\int_0^u\log\frac{1+2at+t^2}{1-2at+t^2}\,\frac{\dd t}{t}.
+\]
+Along this curve $2au/(1+u^2)=2u^3/(1+u^6)$, so
+$uJ_u=\tfrac12\at(2au/(1+u^2))=\at(u^3)$.
+Since $x\chi'(x)=\at x$ by the power series, this equals
+$u\,\dd(\chi(u^3)/3)/\dd u$. At fixed $u$,
+\[
+ J_a=\frac12\int_0^u\left(\frac1{1+2at+t^2}+\frac1{1-2at+t^2}\right)\dd t
+ =\frac{\arctan(2u\sqrt{1-a^2}/(1-u^2))}{2\sqrt{1-a^2}}.
+\]
+Completing squares gives the arctangent sum, continuous from zero
+with $1-u^2>0$. Its argument on the curve is $2\sqrt{a(1+a)}$, the tangent
+of the acute angle $\arccos(1/(1+2a))$. Thus $J_a=V'(a)$. The chain rule and the zero
+endpoint give, since $w^4+w^2=1$ and $a(w)=a_*$,
+\begin{equation}\label{Jvol}
+ \Vol(T)=J(a_*,w)-\chi(w^3)/3.
+\end{equation}
+
+\subsection*{A telescoping identity}
+Define the real Rogers dilogarithm by
+\[
+ R(x)=-\int_0^x\log|1-t|\,\frac{\dd t}{t}
+       +\tfrac12\log|x|\log|1-x|
+\]
+with continuous values at $0,1$. Write $[A,B]_{\dd}=\log|A|\,\dd\log|B|
+-\log|B|\,\dd\log|A|$. Then $2\,\dd R(x)=[x,1-x]_{\dd}$.
+Differentiation, followed by evaluation at $0,1,-1$ as appropriate,
+gives
+\begin{equation}\label{reflection}
+ R(x)+R(1-x)=\pi^2/6,\qquad
+ R(x)+R(1/x)=
+ \begin{cases}\pi^2/3&x>0,\\-\pi^2/6&x<0.\end{cases}
+\end{equation}
+For the constants, integrate $-\arg(1-re^{it})=\sum_{n\ge1}r^n\sin(nt)/n$
+for $0<r<1$ from $0$ to $\pi$ and let $r\uparrow1$. Bounded convergence on the left
+gives $\int_0^\pi(\pi-t)/2\,\dd t=\pi^2/4$, hence
+$2\sum_{n\ \mathrm{odd}}1/n^2=\pi^2/4$. Separating even terms gives
+$R(1)=\pi^2/6$ and $R(-1)=-\pi^2/12$.
+
+\newpage
+\section{Evaluating the integral}
+Put $Q(t)=1-\phi t+t^2$, and
+\[
+ (c_0,\ldots,c_6)=(0,1,\phi,\phi,1,0,-1),\qquad A_j=c_{j+1}-tc_j.
+\]
+In particular $A_0=1$, $A_4=-t$ and $A_5=-1$. Define
+\[
+ X_j=Q/A_j^2\ (1\le j\le4),\qquad Y_j=c_{j+1}A_j\ (1\le j\le3),
+ \qquad B(t)=\sum_{j=1}^4jR(X_j)-2\sum_{j=1}^3R(Y_j).
+\]
+Using $\phi^2=\phi+1$ gives
+$1-X_j=A_{j-1}A_{j+1}/A_j^2$ and $1-Y_j=-c_jA_{j+1}$.
+Bilinearity in products and antisymmetry now give
+\begin{align*}
+ 2\,\dd R(X_j)&=[Q,A_{j-1}]_{\dd}-2[Q,A_j]_{\dd}+[Q,A_{j+1}]_{\dd}
+       +2[A_{j-1},A_j]_{\dd}-2[A_j,A_{j+1}]_{\dd},\\
+ 2\,\dd R(Y_j)&=[A_j,A_{j+1}]_{\dd}
+          +[c_{j+1},A_{j+1}]_{\dd}-[c_j,A_j]_{\dd}.
+\end{align*}
+Weighting the first line by $j$ and summing leaves $-5[Q,t]_{\dd}$
+and $2\sum_{j=1}^3[A_j,A_{j+1}]_{\dd}$. The second line cancels
+the latter sum since $c_1=c_4=1$. Thus $2\,\dd B=-5[Q,t]_{\dd}$.
+The calculation holds off finitely many points. The functions extend
+continuously there since $Q>0$ and $R(+\infty)=\pi^2/3$ by
+\eqref{reflection}. The differential is integrable even at $t=0$.
+
+Write $\Delta B=B(w)-B(-w)$. Since $\log Q(t)\log|t|\to0$ at zero,
+integration by parts gives
+\begin{align}
+ \Delta B&=-5\int_{-w}^w\log Q(t)\,\frac{\dd t}{t}
+          +\frac52\log w\log\frac{Q(w)}{Q(-w)}\notag\\
+ &=20J(a_*,w)-5\log w\,\at w. \label{delta}
+\end{align}
+Indeed $Q(\pm w)=\phi(1\mp w)$ and $2a_*=\phi$.
+\subsection*{Endpoint values}
+Let $F(x)=R(x)-R(-x)=2\chi(x)-\log x\,\at x$ for $0<x<1$.
+At $t=\pm w$ set $d=\phi(1-t)$, equal to $s$ and $1/s$ respectively.
+Substituting $t^2=1/\phi$ gives
+\[
+ (X_1,X_2,X_3,X_4)=
+ \left(\tfrac12,\tfrac1d,\tfrac1{1-t},\tfrac1{1+t}\right),\qquad
+ (Y_1,Y_2,Y_3)=\left(1+d,\tfrac1{1+t},1-\tfrac1t\right).
+\]
+Applying \eqref{reflection} separately to each entry yields
+\begin{align*}
+ (\Delta R(X_j))_{j=1}^4
+   &=\left(0,\ \pi^2/3-2R(s),\ F(w),\ -F(w)\right),\\
+ (\Delta R(Y_j))_{j=1}^3
+   &=\left(-\pi^2/6-2R(-s),\ -F(w),\ -\pi^2/2+F(w)\right).
+\end{align*}
+\newpage
+\section{Conclusion}
+For instance the first $Y$ difference is $R(-1/s)-R(-s)$ by
+reflection. Thus $\Delta B=2\pi^2-4F(s)-F(w)$.
+
+For $C(x)=(1-x)/(1+x)$ one has
+$F(x)+F(C(x))=\pi^2/4$. Indeed
+$F'(x)=\at(x)/x-\log(x)/(1-x^2)$ and
+$\at(C(x))=-\tfrac12\log x$, so the sum is constant, with value
+$F(1)+F(0)=\pi^2/4$ by continuity. Now $C(w^3)=s$, $C(w)=s^2$ and
+$\at w=2\at(w^3)$, all by $w^4+w^2=1$. Hence
+\[
+ \Delta B=\pi^2+4F(w^3)-F(w)
+ =\pi^2+8\chi(w^3)-2\chi(w)-5\log w\,\at w .
+\]
+Comparison with \eqref{delta} and substitution in \eqref{Jvol} give
+\[
+ \Vol(T)=\frac{\pi^2}{20}-\frac{3\chi(w)-2\chi(w^3)}{30}.
+\]
+Finally $\at s=3\at(s^2)$ by the same Cayley identities, so
+\[
+ 2(3\chi(w)-2\chi(w^3))=3F(w)-2F(w^3)
+ =\frac{\pi^2}{4}+2F(s)-3F(s^2)=\frac{\pi^2}{4}+2K(s).
+\]
+This proves \eqref{volume}. Thus $\Vol(T)/(2\pi^2)=11/480-K(s)/(60\pi^2)$
+is irrational by Section~3. \hfill$\square$
+
+\paragraph{Acknowledgments.}
+The author used OpenAI's Codex as a research and coding assistant to
+investigate proof ideas, develop the path argument and the real integral
+calculation, check references, draft the exposition, and generate and
+audit the accompanying Python code. The cited Lean sources concern the
+external transport result. The application here is a written proof.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{5}\setlength{\itemsep}{2pt}
+\bibitem{CS} J. Cheeger and J. Simons, \emph{Differential characters and
+geometric invariants}, Lecture Notes in Mathematics 1167 (1985), 50--80.
+\bibitem{L} Communicated by M. Lewko,
+\href{https://hexagonmath.org/pdf/2612.01491v1}{\emph{The Rational Simplex Problem of Cheeger and Simons}},
+Hexagon 2612.01491v1, especially Theorem 1.1, Corollary 5.1 and \S6.
+\bibitem{M} B. Mares,
+\href{https://hexagonmath.org/pdf/2612.03158v1}{\emph{A Lean-verified proof of Ramakrishnan's conjecture in degree 3}},
+Hexagon 2612.03158v1, \S4.
+\bibitem{O} OpenAI,
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/382.md}{\emph{Arithmetic tensor geometry, periods and transcendence}},
+Lean library, 2026, revision cited in \cite{M}.
+\bibitem{Lean} B. Mares, \href{https://github.com/maresb/degree-three-ramakrishnan/tree/519a5cc559930a0b5748609a90c366cbbbf5c9a2}{\emph{Degree-three Ramakrishnan}}, revision
+\texttt{519a5cc}. See
+\src{Q23Paths}{Q23Paths},
+\src{Q23Rows}{Q23Rows},
+\src{Q23Rogers}{Q23Rogers},
+\src{RamakrishnanBlocks}{Ramakrishnan.blocks\_conjugate}
+and \src{Q23Transport}{Q23.transport\_pre}.
+\end{thebibliography}
+\endgroup
+\end{document}
