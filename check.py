@@ -1,117 +1,91 @@
-"""Exact algebra checks for the spherical and hyperbolic tetrahedra.
+"""Exact finite checks for Eight chambers and a hyperbolic tetrahedron.
 
-Run python3 check.py with SymPy installed. The analytic continuation
-and path transport statements are not proved by the algebra checks.
+Run python3 check.py with SymPy installed. These tests cover finite
+identities, not the comparison theorem or the integration arguments.
 """
+from itertools import combinations, permutations, product
+from math import prod
 
 import sympy as sp
 
 
-def gram(a):
-    h = -sp.Rational(1, 2)
-    return sp.Matrix([[1, a, h, h], [a, 1, h, h], [h, h, 1, 0], [h, h, 0, 1]])
+PAIRS = list(combinations(range(4), 2))
+SIGNS = [(1, *s) for s in product((1, -1), repeat=3)]
 
 
-def equal(lhs, rhs):
-    assert sp.cancel(lhs-rhs) == 0, (lhs, rhs)
-
-
-def test_both_geometries():
+def test_two_quadratic_forms():
     a = sp.Symbol("a")
-    g = gram(a)
-    for j, minor in enumerate((1, 1-a**2, (1-a)*(a+sp.S.Half), a*(1-a)), 1):
-        equal(g[:j, :j].det(), minor)
-    b = g.inv()
-    for j in range(4):
-        equal(b[j, j], 1/(2*a*(1-a)) if j < 2 else (1+2*a)/(2*a))
-    equal(b[0, 1]/b[0, 0], 1-2*a)
-    equal(b[2, 3]/b[2, 2], 1/(1+2*a))
-    for i in (0, 1):
-        for j in (2, 3):
-            equal(b[i, j], 1/(2*a))
-            equal(b[i, j]**2/(b[i, i]*b[j, j]), (1-a)/(1+2*a))
+    h = -sp.S.Half
+    G = sp.Matrix([[1, a, h, h], [a, 1, h, h],
+                   [h, h, 1, 0], [h, h, 0, 1]])
+    minors = [1, 1 - a**2, (1 - a)*(a - h), a*(1 - a)]
+    for j, d in enumerate(minors, 1):
+        assert sp.expand(G[:j, :j].det() - d) == 0
+
+    H = sp.Matrix([[1/(1-a), (1-2*a)/(1-a), 1, 1],
+                   [(1-2*a)/(1-a), 1/(1-a), 1, 1],
+                   [1, 1, 1+2*a, 1],
+                   [1, 1, 1, 1+2*a]])/(2*a)
+    assert (G*H).applyfunc(sp.cancel) == sp.eye(4)
+    for sign, degrees in [(1, 144), (-1, 72)]:
+        x = (1 + sign*sp.sqrt(5))/4
+        assert sp.simplify(sp.cos(degrees*sp.pi/180) + x) == 0
+        assert all(sp.sympify(d).subs(a, x) > 0 for d in minors[:3])
+        assert sign*minors[3].subs(a, x) > 0
+        if sign < 0:
+            assert all(z < 0 for z in H.subs(a, x))
 
 
-def test_reflection_sectors():
-    phi = (1+sp.sqrt(5))/2
-    g = gram(phi/2)
-    e = sp.eye(4)
-    cuts = sp.Matrix.hstack((e[:, 3]-e[:, 2])/sp.sqrt(2), e[:, 2], e[:, 0],
-                            phi*(e[:, 1]-e[:, 0]))
-    q = cuts.T*g*cuts
-    assert sp.simplify(q.det()-(1+sp.sqrt(5))/16) == 0
-    angles = (sp.pi/4, sp.pi/3, 2*sp.pi/5)
-    for i in range(4):
-        assert sp.simplify(q[i, i]-1) == 0
-        for j in range(i):
-            value = -sp.cos(angles[j]) if j == i-1 else 0
-            assert sp.simplify(q[i, j]-value) == 0
+def test_radial_jacobian():
+    u, v, w, scale, du, dv, dw = sp.symbols("u v w scale du dv dw")
+    t = sp.Matrix([1-u-v-w, u, v, w])
+    # The three derivatives of the radial multiplier may be arbitrary.
+    A = sp.Matrix.hstack(scale*t, *(
+        scale*t.diff(x) + d*t for x, d in zip((u, v, w), (du, dv, dw))
+    ))
+    assert sp.expand(A.det(method="berkowitz") - scale**4) == 0
+    # In a frame of H_- = diag(-1,1,1,1) the indicated absolute cycle
+    # comes from Wick rotation of the time coordinate.
+    J = sp.diag(-1, 1, 1, 1)
+    C = sp.diag(sp.I, 1, 1, 1)
+    assert C.T*J*C == sp.eye(4) and C.det() == sp.I
 
 
-def test_paths_and_conjugates():
-    r = sp.Symbol('r')
-    phi = (1+sp.sqrt(5))/2
-    x = sp.Symbol('x')
-    f = x**4 + x**2 - 1
-    assert sp.Poly(f, x).is_irreducible
-    w = 1/sp.sqrt(phi)
-    for u, b in ((w, sp.pi/5), (-sp.I/w, 3*sp.pi/5)):
-        assert sp.simplify(f.subs(x, u)) == 0
-        assert sp.simplify(1 + u**2 - 2*sp.cos(b)) == 0
-        assert sp.simplify(u**2/(1-u**2+u**4) - sp.cos(b)) == 0
-    for k in (1, -1):
-        den = 1-k*r**2+r**4
-        a = k*r**2/den
-        equal(a.diff(r), 2*k*r*(1-r**4)/den**2)
-        # tan(L) in positive curvature, tanh(L) in negative curvature.
-        equal(4*r**2*(1-a**2)/(1-k*r**2)**2, 4*k*a*(1+a))
-        equal(4*k*a*(1+a), k*((1+2*a)**2-1))
-        if k == -1:
-            equal(1+3*a, (1-r**2)**2/den)
+def test_chambers_lunes_and_vertex():
+    rows = []
+    for s in SIGNS:
+        # Two representatives of one chamber have the same coefficients.
+        plus = [int(s[i] == s[j]) for i, j in PAIRS]
+        minus = [int(-s[i] == -s[j]) for i, j in PAIRS]
+        assert plus == minus
+        rows.append([1, *plus, int(all(x == 1 for x in s))])
+    basis = sp.Matrix(rows)
+    # The first column is RP^3. The pushed-forward sphere counts it twice.
+    assert abs(basis.det()) == 8
+    assert abs((basis*sp.diag(2, *([1]*7))).det()) == 16
+    corner = sp.Matrix([prod(s) for s in SIGNS])
+    assert basis.T*corner == sp.eye(8)[:, 7]
+    # Recover all eight chamber fractions from the angle periods and V.
+    angle_fractions = [sp.Rational(n, 180) for n in (144, 60, 60, 60, 60, 90)]
+    x = sp.Symbol("V_over_pi_squared")
+    fractions = basis.T.inv()*sp.Matrix([1, *angle_fractions, x])
+    assert sum(fractions) == 1 and fractions[0] == x
+    assert fractions.diff(x) == corner
 
 
-def test_logarithmic_cancellation():
-    u = sp.Symbol('u')
-    a = u**2/(1-u**2+u**4)
-    equal((1+2*u*a+u**2)/(1-2*u*a+u**2), ((1+u**3)/(1-u**3))**2)
-    # The exponentiated identity needs continuity from zero, as in the text.
-    li = sp.symbols("L0:6")
-    n = (3, -3, 3, -3, -2, 2)
-    m = (1, 1, 1, 1, 3, 3)
-    chi = [(li[j]-li[j+1])/2 for j in (0, 2, 4)]
-    equal(sum(t*v for t, v in zip(n, li)), 12*((chi[0]+chi[1])/2-chi[2]/3))
-    assert [t*p for t, p in zip(n, m)] == [3, -3, 3, -3, -6, 6]
-
-
-def test_transport_rows():
-    a, tau, log_radius = sp.symbols("a tau log_radius")
-    b = sp.symbols("b0:6")
-    c = sp.symbols("c0:6")
-    q = sp.symbols("q0:6")
-    y = sp.symbols("y0:6")
-    li = sp.symbols("li0:6")
-    n = (3, -3, 3, -3, -2, 2)
-    m = (1, 1, 1, 1, 3, 3)
-    first = second = linear = target = logsum = last = 0
-    for j in range(6):
-        log_z = m[j]*log_radius + tau*q[j]
-        mat = sp.Matrix([[1, 0, 0], [y[j], tau, 0], [-li[j], tau*log_z, tau**2]])
-        const, v, u = mat*sp.Matrix([a, b[j], c[j]])
-        assert const == a
-        first += n[j]*m[j]*v
-        second += n[j]*u
-        linear += n[j]*m[j]*b[j]
-        target += n[j]*li[j]
-        logsum += n[j]*m[j]*y[j]
-        last += n[j]*(c[j]+q[j]*b[j])
-    equal(first, tau*linear+a*logsum)
-    equal(second, -a*target+tau*log_radius*linear+tau**2*last)
-
+def test_corner_boundary_signs():
+    # Outward-normal-first incidence at successive coordinate faces gives
+    # a common minus sign and the alternating sign of the wall ordering.
+    for _, *s in SIGNS:
+        for order in permutations(range(3)):
+            normals = -sp.diag(*s)[:, list(order)]
+            inversions = sum(i > j for i, j in combinations(order, 2))
+            assert normals.det() == -prod(s)*(-1)**inversions
 
 if __name__ == "__main__":
     if not __debug__:
-        raise SystemExit("Run without -O so that assertions are enabled.")
-    for check in (test_both_geometries, test_reflection_sectors, test_paths_and_conjugates,
-                  test_logarithmic_cancellation, test_transport_rows):
+        raise SystemExit("Run without -O to enable the checks.")
+    for check in (test_two_quadratic_forms, test_radial_jacobian,
+                  test_chambers_lunes_and_vertex, test_corner_boundary_signs):
         check()
         print("Passed", check.__name__)

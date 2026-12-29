@@ -4,315 +4,361 @@
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage{xcolor}
 \definecolor{ink}{RGB}{13,76,99}
-\usepackage[colorlinks,allcolors=ink,pdfauthor={Alexander Kolpakov},pdftitle={A geometric approach to the Rational Simplex Problem}]{hyperref}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\C}{\mathbb C}
 \newcommand{\R}{\mathbb R}
-\newcommand{\Li}{\operatorname{Li}_2}
-\newcommand{\at}{\operatorname{arctanh}}
 \newcommand{\Vol}{\operatorname{Vol}}
 \newcommand{\dd}{\mathrm d}
 \newtheorem*{theorem}{Theorem}
-\newtheorem*{inputthm}{Path transport}
-\newcommand{\arctanh}{\operatorname{arctanh}}
-\newcommand{\src}[2]{\href{https://github.com/maresb/degree-three-ramakrishnan/blob/519a5cc559930a0b5748609a90c366cbbbf5c9a2/DegreeThree/#1.lean}{\texttt{#2}}}
 \setlength{\parskip}{3pt}
 \setlength{\parindent}{1em}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Qa}{\overline{\mathbb Q}}
+\newcommand{\src}[3]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/#1.lean\##2}{\texttt{#3}}}
+\newtheorem*{periodtest}{Comparison for one form}
+\hypersetup{pdfauthor={Alexander Kolpakov},pdftitle={Eight chambers and a hyperbolic tetrahedron}}
 \begin{document}
 \begin{center}
-{\LARGE\bfseries\color{ink} A geometric approach to the\\[3pt]
-Rational Simplex Problem\par}
+{\LARGE\bfseries\color{ink} Eight chambers and a hyperbolic tetrahedron\par}
 \medskip
-Alexander Kolpakov\\[4pt] 28 December 2026
+Alexander Kolpakov\\[3pt]29 December 2026
 \end{center}
 \begin{abstract}
-A spherical tetrahedron with rational dihedral angles has a compact
-hyperbolic conjugate. We evaluate both volumes by the same expression
-in six dilogarithms. A specialization of Mares's transport argument
-shows that rationality of the spherical volume fraction would force
-the hyperbolic volume to vanish. We give the geometry and the calculation
-explicitly and state the arithmetic input in terms of triangular matrices.
+A spherical tetrahedron with dihedral angles of 90, 60, 60, 60, 60 and 144 degrees has a compact hyperbolic conjugate. We prove that its spherical volume fraction is irrational by considering eight chambers in real projective space. Six lunes account for the angle data. At the other embedding, the hyperbolic tetrahedron and a complex sphere give two periods with nonreal ratio. We derive the required comparison for one differential form from OpenAI's archimedean comparison theorem and give a short further argument for transcendence.
 \end{abstract}
 
-\section{The two tetrahedra}
+\section{A spherical tetrahedron}
 Cheeger and Simons~\cite[\S8]{CS} asked whether a geodesic tetrahedron
-in the unit $S^3$ whose dihedral angles are rational multiples of $\pi$
-must occupy a rational fraction of the sphere. The paper communicated
-by Lewko~\cite[Theorem 1.1 and Corollary 5.1]{L} already gives a negative
-answer under its two stated OpenAI inputs. Its explicit example is an
-orthoscheme with nonright angles $60^\circ,108^\circ,60^\circ$.
+in the unit $S^3$ with dihedral angles in $\pi\Q$ must occupy a
+rational fraction of the sphere. The paper communicated by Mark
+Lewko~\cite[Theorem 1.1 and Corollary 5.1]{L} gives a negative answer
+under its two stated hypotheses, with the explicit orthoscheme
+$60^\circ,108^\circ,60^\circ$. Here we revisit the question using a
+compact hyperbolic conjugate, in the spirit of Dupont and Sah~\cite{DS}.
 
 \begin{theorem}
-Let $T_+$ have dihedral angles, in edge order $01,02,03,12,13,23$,
-\[
-  \pi\left(\tfrac12,\tfrac13,\tfrac13,\tfrac13,\tfrac13,\tfrac45\right).
-\]
-It exists as a nondegenerate spherical tetrahedron and
-$\Vol(T_+)/(2\pi^2)$ is irrational.
+The spherical tetrahedron with dihedral angles
+$(90,60,60,60,60,144)$ degrees in edge order $01,02,03,12,13,23$
+occupies an irrational fraction of the unit $S^3$.
 \end{theorem}
 
-Put $\phi=(1+\sqrt5)/2$. The face Gram matrix is
+The point of keeping the hyperbolic tetrahedron is that its volume
+only has to be positive. Neither volume has to be evaluated.
+The input concerns the periods of one differential form, meaning
+its integrals over chains with rational coefficients and boundary on
+the four face planes.
+
+\begin{periodtest}
+For a smooth quadric $Q$ in $\PP^3$ and four planes, all defined
+over a number field, consider the complement of $Q$ relative to the
+planes in that complement. Fix an algebraic three-form regular on the
+complement, defined over the same field. If its periods at one
+embedding are rational multiples of one nonzero period, then at
+another embedding they all lie on one real line through $0$ in $\C$.
+\end{periodtest}
+
+Section~4 derives this test from OpenAI's archimedean comparison
+theorem using the approach of Mares~\cite[\S4]{M}.
+Sections~2--3 adapt the chamber argument of \cite[\S3]{L} to the
+projective model of a simplex relative to a quadric~\cite[\S4]{G}.
+Passing to projective space identifies antipodal chambers. Six lunes
+then account for all the angle data. Section~5 gives the stronger
+conclusion of transcendence.
+
+\newpage
+\section{Two real geometries}
+Take $a=a_+=(1+\sqrt5)/4$ and its conjugate $a_-=(1-\sqrt5)/4$.
+Set
 \[
- N(a)=\begin{pmatrix}
+ G=\begin{pmatrix}
  1&a&-1/2&-1/2\\ a&1&-1/2&-1/2\\
  -1/2&-1/2&1&0\\ -1/2&-1/2&0&1
- \end{pmatrix},\qquad
- a_+=\frac{\phi}{2},\qquad a_-=-\frac1{2\phi}.
+ \end{pmatrix},\qquad H=G^{-1},\qquad q(t)=t^{\mathsf T}Ht .
 \]
-Replacing $a_+$ by its conjugate $a_-$ changes the last angle to
-$2\pi/5$ and produces a compact tetrahedron $T_-$ in curvature $-1$.
+The leading minors are $1,1-a^2,(1-a)(a+1/2),a(1-a)$. Thus $G$
+is positive definite at $+$ and has signature $(3,1)$ at $-$.
+With $t_i$ the scalar products with the four unit inward normals
+of Gram matrix $G$, the ambient quadratic form becomes $q$. The
+inequalities $t_i\ge0$ on $q=1$ at $+$ give the desired tetrahedron.
+Indeed the angle between faces $i,j$ has cosine $-G_{ij}$ and lies
+at the complementary edge. In particular $a_+=\cos 36^\circ$
+gives $144^\circ$ at edge $23$.
 
-The use of hyperbolic conjugates goes back to Dupont and Sah~\cite{DS}.
-For the spherical orthoscheme obtained by quartering $T_+$ in Section~2,
-the negative conjugate determinant rules out scissors congruence to
-a rational lune~\cite[Theorem 11.19]{D}. If its volume fraction were
-rational, a rational lune would have the same volume and both Dehn
-invariants would vanish. Concluding scissors congruence from these
-equalities is the extra hypothesis in \cite[Corollary 11.20]{D}.
-We instead use the volume of the hyperbolic conjugate directly.
+At $-$ every entry of $H$ is negative. Indeed its two diagonal
+blocks and its four cross entries are
+\[
+ \frac{1}{2a(1-a)}\begin{pmatrix}1&1-2a\\1-2a&1\end{pmatrix},
+ \quad \frac{1}{2a}\begin{pmatrix}1+2a&1\\1&1+2a\end{pmatrix},
+ \quad \frac{1}{2a}.
+\]
+Thus $q<0$ on the closed simplex $\Delta=\{t_i\ge0,\ \sum t_i=1\}$.
+Radial projection to $q=-1$ gives a compact hyperbolic tetrahedron
+with last angle $72^\circ$. Write $V_+,V_->0$ for the two volumes.
 
-The volume calculation was motivated by the formulas for symmetric
-spherical octahedra in \cite{AGM}. We derive both volumes directly
-from the Schl\"afli differential formula, including a short derivation
-of that formula to fix the curvature signs. The comparison is between
-two actual volumes, without taking either modulo a period.
+\paragraph{A geometric criterion.}
+The same proof works for any rational-angle spherical tetrahedron
+whose face Gram matrix has a real conjugate of signature $(3,1)$
+with all entries of its inverse negative. It suffices that the latter
+condition hold after simultaneous sign changes of corresponding rows
+and columns, since this just chooses another coordinate chamber.
 
-The arithmetic argument adapts Mares~\cite[\S4]{M}. The only deep input is path
-transport, stated in Section~4 and traced to the OpenAI comparison
-results in Section~5. An elementary identity makes a logarithmic sum
-vanish at both embeddings. The remaining obstruction to rationality
-is exactly the positive volume of $T_-$. We make no priority claim
-for the negative answer or the transport method.
+\subsection*{A single rational form}
+In $U=\PP^3\setminus\{q=0\}$ let $D$ be the union of the four
+coordinate planes intersected with $U$. Use the same form at both places,
+\[
+ \omega=\frac{\Omega}{q(t)^2},\qquad
+ \Omega=\sum_{i=0}^3(-1)^it_i\,
+ \dd t_0\wedge\cdots\wedge\widehat{\dd t_i}\wedge\cdots\wedge\dd t_3 .
+\]
+It annihilates the radial direction, is invariant under rescaling,
+and restricts to zero on each plane.
+It is closed, so integration defines a functional on
+$H_3(U(\C),D(\C);\Q)$.
+
+\paragraph{The scale of the integral.}
+Choose $B$ real with $H=B^{\mathsf T}JB$, where $J=I$ at $+$ and
+$J=\operatorname{diag}(-1,1,1,1)$ at $-$. Put $x=Bt/\sqrt{|q(t)|}$.
+The unit normal is $x$ up to sign, so the volume element on the
+quadric is the absolute determinant of $x$ and its three derivatives.
+In this determinant the derivatives of the scale factor drop out. Thus
+\[
+            \dd\Vol=\sqrt{|\det H|}\,|\omega|,\qquad
+       \left|\int_\Delta\omega\right|=\frac{V_\pm}{\sqrt{|\det H_\pm|}} .
+                                                               \tag{1}
+\]
+
 \newpage
-
-\section{Geometry and the volume differential}
-Let $a=\cos b$. We use $0<a\le a_+$ in curvature $\kappa=1$ and
-$-1/3\le a<0$ in curvature $\kappa=-1$. The leading minors of $N$ are
-$1,1-a^2,(1-a)(a+1/2),a(1-a)$. Thus $N$ is the Gram matrix of a
-basis of unit vectors $n_i$ in Euclidean space or of unit spacelike
-vectors in Lorentz space of signature $(3,1)$, respectively.
-
-Use the quadric $\langle x,x\rangle=\kappa$ and the inequalities
-$\langle x,n_i\rangle\ge0$. The dual basis has Gram matrix $N^{-1}$.
-Its diagonal entries in pairs are $1/(2a(1-a))$ and $(1+2a)/(2a)$,
-and the cross-pair entries are $1/(2a)$. In the Lorentz case the
-dual vectors are timelike in the same sheet, which we take as future.
-In the Euclidean case they lie in an open hemisphere about the
-direction $\sum n_i$. Thus the positive cone on these vectors cuts
-out a compact geodesic simplex with vertices the normalized dual
-vectors. The interior dihedral angle at $ij$ has cosine $-N_{kl}$
-for complementary $kl$. Only $\theta_{23}=\pi-b$ varies.
-Normalizing the dual products gives
+\section{The eight periods}
+\paragraph{Why the spherical calculation exhausts the periods.}
+At $+$ lift each projective point of $U(\C)$ to $q(x+iy)=1$,
+uniquely up to sign, with $x,y$ real. Since $x^{\mathsf T}Hy=0$
+and $q(x)=1+q(y)$, the deformation
 \[
- C_\kappa(L_{23})=\frac1{1+2a},\quad
- C_\kappa(L_{01})=1-2a,\quad
- C_\kappa(L_{ij})=\sqrt{\frac{1-a}{1+2a}}\quad\text{otherwise},
+  x+iy\ \longmapsto\
+    \frac{x+isy}{\sqrt{1+(1-s^2)q(y)}}\qquad(1\ge s\ge0)
 \]
-where $C_1=\cos$ and $C_{-1}=\cosh$. As $a\to0$ all edge lengths tend
-to zero, so the simplex lies in shrinking convex balls and its volume
-$V_\kappa$ tends to zero.
+respects all walls and both lifts. It retracts the pair to real
+projective space with its coordinate planes. Collapsing the walls
+gives a wedge of eight three-spheres. Indeed each chamber closure is
+a simplex, as seen by normalizing $\sum|t_i|=1$ for a fixed sign pattern.
+Orient the chambers by $\omega$. Their signs
+$\epsilon=(\epsilon_0,\ldots,\epsilon_3)$ are taken modulo common
+negation.
 
-For clarity we derive both signs of the Schl\"afli formula~\cite{SP}. On face
-$F_i$ the outward normal speed is $h_i(x)=\langle x,\dot n_i\rangle$
-by differentiating the face equation. Hence
-$\dot V_\kappa=\sum_i\int_{F_i}h_i\,\dd A$ by summing the volumes swept
-out by the faces to first order. On a unit speed geodesic of the face,
-$\ddot x=-\kappa x$. Tracing over two orthogonal directions gives
-$\Delta h_i=-2\kappa h_i$ for $\Delta=\operatorname{div}\nabla$.
-Along $F_i\cap F_j$ the outward unit conormal in $F_i$ is
-$-(n_j-N_{ij}n_i)/\sin\theta_{kl}$. The two conormal derivatives
-therefore sum to $-\dot N_{ij}/\sin\theta_{kl}=-\dot\theta_{kl}$.
-The divergence theorem on the faces gives
-\begin{equation}\label{sch}
- 2\kappa\,\dd V_\kappa=\sum_{k<l}L_{kl}\,\dd\theta_{kl}
- =-L_{23}\,\dd b .
-\end{equation}
+A rational basis consists of $\PP^3(\R)$, the six lunes
+$t_i,t_j\ge0$ projected from $S^3$, and $\Delta$. Indeed their
+chamber coefficients are $1$, $(1+\epsilon_i\epsilon_j)/2$ and
+the indicator of equal signs. The constant and six pair characters
+are orthogonal, and the indicator has nonzero pairing with the
+remaining character $\epsilon_0\epsilon_1\epsilon_2\epsilon_3$.
+Explicitly the indicator is
+$\big(1+\sum_{i<j}\epsilon_i\epsilon_j+
+\epsilon_0\epsilon_1\epsilon_2\epsilon_3\big)/8$.
 
-For comparison, at $a_+$ the two commuting reflections swapping
-$n_0,n_1$ and $n_2,n_3$ divide $T_+$ into four congruent pieces.
-One has inward normals $(n_3-n_2)/\sqrt2,n_2,n_0,(n_1-n_0)/\sqrt{2(1-a_+)}$.
-These give the orthoscheme $45^\circ,60^\circ,72^\circ$ with determinant
-$(1+\sqrt5)/16$ and negative conjugate. Thus the classification in
-\cite{L} also covers this example after subdivision under its hypotheses.
+The first seven volumes are $\pi^2$ and $\pi\theta_{ij}$, where
+$\theta_{ij}$ is the angle between faces $i,j$. Indeed the sphere
+covers projective space twice and a lune occupies $\theta_{ij}/(2\pi)$
+of $S^3$ by rotation around its edge. Projection is one-to-one on
+the interior of the lune. Divide these volumes by $\sqrt{\det H_+}$
+to get their periods by (1). Rationality of $V_+/(2\pi^2)$ would
+therefore make every period a rational multiple of the first.
+
+\paragraph{Two different directions at the hyperbolic place.}
+Here (1) gives a real nonzero period. Choose a complex matrix $C$
+with $C^{\mathsf T}H_- C=I$, for example
+$C=B^{-1}\operatorname{diag}(i,1,1,1)$. On the unit $S^3$,
+$q(Cu)=1$ and the pullback of $\Omega$ is $\det C$ times the sphere
+volume form. The closed cycle $u\mapsto[Cu]$ thus has period
+$2\pi^2\det C$, purely imaginary and
+nonzero since $(\det C)^2=1/\det H_-<0$. This contradicts comparison.
+\hfill$\square$
+
 \newpage
+\section{Comparison for one form}
+We specialize OpenAI's comparison theorem~\cite{O}. We give
+the matrix argument to isolate the precise assertion used.
 
-\section{One formula in both curvatures}
-Use principal logarithms and set
-$\Li(z)=-\int_0^1\log(1-tz)\,\dd t/t$. Write
+Choose a basis of relative algebraic de Rham cohomology over the
+number field with the given form first. Its class is nonzero by
+the hypothesis on periods. At each embedding choose any rational
+basis of relative cycles and the dual Betti cohomology basis.
+Write $I_+,I_-$ for the period matrices
+(rows are cycles, columns are forms), and set $P_\pm=I_\pm^{-1}$.
+Thus $P_\pm$ converts Betti coordinates to de Rham coordinates.
+Let $e$ be the first coordinate vector. A field automorphism $\sigma$
+of $\C$ extending the change of embedding exists. Put
 \[
- \chi(z)=\frac{\Li(z)-\Li(-z)}2,\qquad
- A(z)=z\chi'(z)=\frac{\log(1+z)-\log(1-z)}2 .
+                B=P_-^{-1}\sigma(P_+),\qquad g=B^{-1}\overline B.
 \]
-Here $\Li$ is defined off $[1,\infty)$ and for $\chi,A$ we also
-exclude $(-\infty,-1]$. Put $w=\phi^{-1/2}$. Consider two paths
+The bar means ordinary entrywise complex conjugation.
+
+\paragraph{The external input in matrix form.}
+Every rational linear equation on the entries of $P_+$ that holds
+at $P_+$ holds also at $P_+g$. Only the equations saying that one
+specified rational vector maps into $\C e$ will be used.
+
+\paragraph{Deduction.}
+By hypothesis $I_+e=c v$ with $c\ne0$ and $v$ rational. Thus
+$P_+v=c^{-1}e$. All entries except the first vanish, so the input
+gives $P_+gv\in\C e$. Invertibility gives $gv\in\C v$, whence
 \[
- u=r\quad(0<r\le w),\qquad u=-ir\quad(0<r\le 1/w),\qquad
- a=\cos b=\frac{u^2}{1-u^2+u^4},\quad 0<b<\pi.
+                  \overline{Bv}=\overline Bv=Bgv\in\C Bv .
 \]
-The first has $0<a\le a_+$ and ends at $b=\pi/5$. The second has
-$a=-r^2/(1+r^2+r^4)$, reaches $-1/3$ at $r=1$ and ends at
-$a_-$, $b=3\pi/5$. Set $z_\pm=u e^{\pm ib}$ and
-\[
- \Phi(u,b)=\tfrac12\big(\chi(z_+)+\chi(z_-)\big)-\tfrac13\chi(u^3).
-\]
-On the first path all arguments have modulus below one. On the second
-$z_\pm=\pm r\sin b-ir\cos b$ and $u^3=ir^3$ are in the upper half-plane.
-On both paths
-\[
- \frac{(1+z_+)(1+z_-)}{(1-z_+)(1-z_-)}
- =\frac{1+2ua+u^2}{1-2ua+u^2}
- =\left(\frac{1+u^3}{1-u^3}\right)^2 .
-\]
-Consequently $A(z_+)+A(z_-)=2A(u^3)$ exactly, by continuity from
-zero. The branch ambiguity is a discrete multiple of $\pi i$ and
-cannot change. This cancels the coefficient of $\dd u/u$, leaving
-\begin{equation}\label{diff}
- \dd\Phi=\tfrac i2(A(z_+)-A(z_-))\,\dd b.
-\end{equation}
-Write $L=L_{23}$. For $u=r$, $z_-=\overline{z_+}$ and
-\[
- 2\operatorname{Im}A(z_+)=\arctan\frac{2r\sin b}{1-r^2}=L .
-\]
-Indeed the argument of $\arctan$ squares to $4a(1+a)=\tan^2 L$
-and both angles are acute. For $u=-ir$, $z_-=-\overline{z_+}$ and
-\[
- 2\operatorname{Re}A(z_+)=\arctanh\frac{2r\sin b}{1+r^2}=L ,
-\]
-since the squared argument is $-4a(1+a)=\tanh^2 L$ and both sides
-are positive. Comparing \eqref{diff} with \eqref{sch} along $r$,
-without dividing by $\dd b/\dd r$ at the turning point, and using the
-zero limits, we obtain
-\begin{equation}\label{pair}
- \boxed{\Phi(w,\pi/5)=\Vol(T_+),\qquad
- \Phi(-i/w,3\pi/5)=i\Vol(T_-).}
-\end{equation}
+But $Bv=\sigma(c)^{-1}I_-e$. The column of conjugate periods is
+therefore proportional to its complex conjugate. Dividing the column
+by any nonzero entry gives a real vector, as claimed. \hfill$\square$
+
+\paragraph{Scope of the input.}
+For the pair one uses the finite diagram of $U$, the four walls, their
+pairwise intersections, and their triple intersections, with alternating
+restrictions. More generally include all nonempty intersections. A
+point on the walls gives the augmented simplex on the walls through it,
+an exact complex. Thus this diagram computes relative cohomology.
+Each nonempty term is a smooth affine variety, a principal open
+set in a projective linear space. The algebraic form with zero entries
+on the walls is a de Rham cocycle. The usual functorial de Rham
+comparison~\cite{DR} on the terms gives comparison on the total
+complex by filtering by the number of walls. It pairs this cocycle
+with a relative chain by integration.
+
+This is exactly a finite cell complex in OpenAI's terminology. Use the
+same de Rham basis for the two embeddings. The comparison theorem
+provides a group $G_+$ of matrices with the following two properties.
+\begin{enumerate}
+\item Every polynomial relation over $\Qa$ at $P_+$ holds on
+$P_+G_+$.
+\item $B^{-1}\tau(B)\in G_+$ for every field automorphism $\tau$ of $\C$.
+\end{enumerate}
+Taking $\tau$ to be complex conjugation proves the stated input.
+We never apply $\sigma$ to a volume and identify the result with a
+volume at the other embedding.
+
 \newpage
+\section{The stronger conclusion}
+The same comparison theorem gives transcendence of $V_+/(2\pi^2)$.
+Use the ordered basis of cycles from Section~3. Write
+\[
+ I_+ e=c v,\qquad c=\pi^2/\sqrt{\det H_+},\qquad
+       v=(1,(\theta_{ij}/\pi)_{i<j}, V_+/\pi^2)^{\mathsf T}.
+\]
+Let $w$ be the last coordinate vector. Then $P_+w$ is algebraic.
+Indeed take the constant function $1$ on the triple intersection
+$t_1=t_2=t_3=0$ in the relative diagram. It has total degree three.
+Here is the sign calculation. Parametrize each chamber by
+$t_i=\epsilon_i s_i$ on the standard ordered simplex $\sum s_i=1$,
+$s_i\ge0$. Its orientation coefficient is $\lambda=\prod_i\epsilon_i$.
+In the summand indexed by a set $I$ of $p$ walls put the ordered
+face opposite the vertices in $I$, with coefficient
+\[
+                 \lambda(-1)^{\sum_{i\in I} i+p(p+1)/2}.
+\]
+With the ordinary boundary multiplied by $(-1)^p$ and alternating
+deletion of wall labels, the terms cancel. Indeed adjoining $j$ to
+$I$ changes the coefficient by $(-1)^{p+j+1}$, and the position of
+$j$ among remaining vertices plus its position among the new wall
+labels is $j$, counting from zero. For $I=\{1,2,3\}$ the coefficient
+is $\lambda$. Thus the vertex cocycle evaluates to zero on the first
+seven cycles by orthogonality and to one on $\Delta$.
 
-\section{The arithmetic step}
-Put $\tau=2\pi i$. For a tuple $z=(z_j)$ of nonzero algebraic numbers
-off $[1,\infty)$ define
-\[
- M(z_j)=\begin{pmatrix}1&0&0\\ \log(1-z_j)&\tau&0\\
- -\Li(z_j)&\tau\log z_j&\tau^2\end{pmatrix},\qquad
- P(z)=1\oplus\bigoplus_j M(z_j).
-\]
-Use $\arg\in(-\pi,\pi]$. The scalar coordinate has degree zero and
-the three coordinates in each block have degrees $0,1,2$.
-A subspace is rational if defined by rational linear equations.
+Suppose $v$ algebraic. Property 1 applied to $P_+v\in\C e$ makes
+$\C v$ invariant under $G_+$. This group is defined over $\Q$,
+so every conjugate line $\C(v+d w)$ is also invariant.
+Choose an automorphism $\rho$ fixing $\Qa$ with $\rho(c)\ne c$,
+possible by transcendence of $\pi$. By the definition of $G_+$,
+$J=P_+^{-1}\rho(P_+)$ belongs to it. Then
+$Jw=w$ and $Jv=(c/\rho(c))v$. These distinct eigenvalues force
+$d=0$ for every conjugate. Hence $v$ is rational, already ruled out.
+\hfill$\square$
 
-\begin{inputthm}
-Let $z'$ be the image of $z$ under one field embedding, also off the
-cut. Suppose $D$ is defined by rational equations each involving a single
-degree. If $P(z)^{-1}D$ is rational, $P(z')^{-1}D$ is stable under
-coordinatewise complex conjugation.
-\end{inputthm}
+\paragraph{Comparison sources.}
+We record the precise statements in the Lean library~\cite{O}
+used in Section~4. The group $G_+$ is defined over $\Q$ as the
+algebraic group generated over $\Q$ by the Hodge operators and
+the matrices $P_+^{-1}\rho(P_+)$ for $\rho$ fixing $\Qa$.
+\begingroup\small\raggedright
+\begin{itemize}
+\item
+\src{MixedTate/Cell/Basic}{L7-L42}{Cell} allows finite complexes of
+schemes with integral linear combinations of maps.
+\src{MumfordTate/Realization/Period}{L128-L160}{period\_inv\_apply}
+fixes the direction of comparison.
+\src{MumfordTate/Realization/ArchTheory}{L160-L181}{hsys\_geometric}
+and \src{MumfordTate/Realization/ArchMatch}{L16-L36}{hsys\_conjugate}
+give the geometric system and the matching for two embeddings.
+\item
+In \src{MumfordTate/G/ArchTheorem}{L20-L42}{HComparisonTheorem},
+use the \src{MumfordTate/G/CoreDefs}{L25-L29}{generic} clause of
+\texttt{comparison} and the twist clause
+of \texttt{transport}. The definitions of
+\src{Groups/RSys/Defs}{L232-L265}{group}, \texttt{torsor} and
+\texttt{Generic} give property 1, since the algebraic locus of $P_+$
+over $\Qa$ equals $P_+G_+$. The definitions of
+\src{Groups/RSys/MatchDefs}{L92-L111}{bridge} and
+\texttt{Transport.twists} give property 2.
+The assembled results are
+\src{Proofs/GeometricPeriodFields}{L907-L912}{ArchTheory.assembled}
+and \src{Proofs/GeometricPeriodFields}{L1749-L1758}{HComparisonTheorem.assembled}.
+\end{itemize}
+\endgroup
 
-Write $\zeta=e^{i\pi/5}$. There is an embedding
-$\sigma:\Q(w,\zeta)\hookrightarrow\C$ taking $(w,\zeta)$ to
-$(-i/w,\zeta^3)$. Indeed $w^2=\phi-1$ has negative conjugate $-\phi$,
-so adjoining $w$ to $\Q(\sqrt5)$ is quadratic. The polynomial
-$X^2-\phi X+1$ of $\zeta$ is irreducible over the real field $\Q(w)$,
-and $\zeta^3+\zeta^{-3}=-1/\phi$.
 
-At the spherical endpoint take
-\[
- z=(z_+,-z_+,z_-,-z_-,u^3,-u^3),\quad
- n=(3,-3,3,-3,-2,2),\quad m=(1,1,1,1,3,3).
-\]
-Then $z'=\sigma z$ is precisely the tuple at the hyperbolic endpoint.
-Write $H(z)=\sum_j n_j\Li(z_j)=12\Phi$. At either endpoint
-\[
- \sum_j n_jm_j\log(1-z_j)=-6(A(z_+)+A(z_-)-2A(u^3))=0 .
-\]
-In coordinates $(a,(a_j,b_j,c_j)_j)$ impose on $D$ the equations
-\[
- a_j=a,\qquad \sum_j n_jm_j b_j=0,\qquad \sum_j n_jc_j=0 .
-\]
-At the first endpoint $\log z_j=m_j\log w+\tau q_j$ with $q_j\in\Q$.
-Multiplying out, the first two equations on $P(z)^{-1}D$ are unchanged,
-and the last reduces, using the second, to
-\[
- \sum_j n_j(c_j+q_j b_j)=aH(z)/\tau^2.
-\]
-If the spherical fraction were rational, $H(z)/\tau^2=-3\Vol(T_+)/\pi^2$
-would be rational by \eqref{pair}. Transport then makes $P(z')^{-1}D$
-stable under conjugation. Pull back the vector in $D$ with constant entries
-one and all others zero. Averaging with its conjugate gives a real vector
-in $P(z')^{-1}D$ with $a=1$. Again $\sum n_jm_jb_j=0$.
-As $\log|z'_j|=-m_j\log w$, the last equation forces
-\[
- H(z')=\tau\sum_j n_j\log(z'_j)b_j+\tau^2\sum_j n_jc_j\in\R .
-\]
-But \eqref{pair} gives $H(z')=12i\Vol(T_-)\ne0$ purely imaginary.
-This proves the theorem. \hfill$\square$
 \newpage
+\section*{Scope of the formalization}
+The accompanying \href{https://github.com/sashakolpakov/raional-simplex-geometric/tree/main/Lean}{Lean files}
+use the version of OpenAI's library packaged by Mares~\cite{Lean}.
+The theorem \texttt{rational\_period\_multiples} applies to finite
+complexes with two embeddings and a common de Rham basis. It
+deduces rationality of the period line at the second embedding
+from rationality at the first. This implies the real-line assertion
+used here. The comparison result enters as the imported theorem
+\texttt{HComparisonTheorem.assembled}.
 
-\section{Justification of the transport input}
-We specify how the statement in Section~4 follows from the path
-comparison results used by Mares~\cite[\S4]{M}. This is the external
-arithmetic ingredient. In particular, one cannot apply a field
-embedding directly to values of the dilogarithm.
-
-Use paths from the unit tangent at zero to the $z_j$ on the punctured
-line, with letters $0=\dd t/t$, $1=\dd t/(t-1)$ and latest letter on
-the left. For each point the full system has seven coordinates indexed
-by words of length at most two. The column for word $b$ is
-$\tau^{|b|}Vb$, truncated after length two, where $V$ is the series
-of regularized iterated integrals on the ray and the product is
-concatenation. The coefficients at $\varnothing,0,1,01$ are
-$1,\log z_j,\log(1-z_j),-\Li(z_j)$, respectively. Consequently the
-output rows $\varnothing,1,01$ involve only the corresponding input
-coordinates, by precisely the matrix $M(z_j)$.
-
-Let $\widetilde P$ be the direct sum of the full systems with a unit
-summand and let $\rho$ retain these three coordinates per block and
-the unit. Then $\rho\widetilde P=P\rho$. Lift $D$ to $\rho^{-1}D$,
-still rational and stable under multiplying each degree $k$ by $t^k$
-for every $t\in\C^\times$. Its full pullback is $\rho^{-1}(P^{-1}D)$,
-rational at the first embedding.
-
-Extend the field embedding to an automorphism of $\C$. The full systems
-are conjugate by \texttt{Ramakrishnan.blocks\_conjugate} in \cite{Lean}.
-The path condition holds since the points are nonzero and $1-z_j,1-z'_j$
-avoid the nonpositive real axis. Apply \texttt{Q23.transport\_pre}
-there to the lifted space. In that source, being defined over $\Q$
-means invariance under automorphisms of $\C$ fixing $\Q$. Rational
-equations give this invariance at the first embedding. At the second
-we need only invariance under complex conjugation, which descends
-through the surjective real projection $\rho$ to $P(z')^{-1}D$.
+Lean also verifies the Gram matrices, radial Jacobian, deformation
+on normalized lifts modulo sign, chamber basis in sign coordinates,
+and boundary signs. The theorem \texttt{irrational\_volume\_fraction}
+takes the geometric period identifications as hypotheses.
+For \texttt{transcendental\_volume\_fraction} we also supply
+algebraicity of the de Rham coordinates of the vertex class.
+The construction of the relative cycles and the identification of
+the comparison pairing with these integrals and vertex values
+remain written arguments.
 
 \paragraph{Acknowledgments.}
-The author used OpenAI's Codex as a research and coding assistant to
-investigate proof ideas, develop the path argument and the volume
-calculation, check references, draft the exposition, and generate and
-audit the accompanying Python code. The cited Lean sources concern the
-external transport result. The application here is a written proof.
+The author used OpenAI's Codex to investigate proof strategies,
+develop the geometric and arithmetic arguments, check references,
+draft and revise the manuscript, and prepare the Lean files and
+symbolic checks. The earlier version of this paper used a
+dilogarithm calculation for the same two tetrahedra. The present
+version owes the use of chambers to \cite{L} and the approach to
+comparison to \cite{M}. No priority is claimed for the negative
+answer to the Rational Simplex Problem.
 
-\begingroup\footnotesize\raggedright
-\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
-\bibitem{AGM} N. V. Abrosimov, M. Godoy-Molina and A. D. Mednykh,
-\href{https://doi.org/10.1007/s10958-009-9531-y}{\emph{On the volume of a spherical octahedron with symmetries}}, 2009.
-\bibitem{CS} J. Cheeger and J. Simons, \emph{Differential characters and
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{CS} J.~Cheeger and J.~Simons, \emph{Differential characters and
 geometric invariants}, Lecture Notes in Mathematics 1167 (1985), 50--80.
-\bibitem{D} J. L. Dupont, \href{https://webusers.imj-prg.fr/~julien.marche/Ref_GL_GT/Dupont_Scissors_congruences.pdf}{\emph{Scissors congruences, group homology and characteristic classes}}, World Scientific, 2001, Chapter 11.
-\bibitem{DS} J. L. Dupont and C.-H. Sah, \emph{Three questions about simplices in spherical and hyperbolic 3-space}, The Gelfand Mathematical Seminars, 1996--1999, Birkh\"auser, 2000, 49--76.
-\bibitem{L} Communicated by M. Lewko,
+\bibitem{DS} J.~L.~Dupont and C.-H.~Sah, \emph{Three questions about simplices
+in spherical and hyperbolic 3-space}, The Gelfand Mathematical Seminars,
+1996--1999, Birkh\"auser, 2000, 49--76.
+\bibitem{G} A.~B.~Goncharov,
+\href{https://arxiv.org/abs/alg-geom/9601021}{\emph{Volumes of hyperbolic
+manifolds and mixed Tate motives}}, arXiv:alg-geom/9601021.
+\bibitem{DR} A.~Grothendieck,
+\href{https://doi.org/10.1007/BF02684807}{\emph{On the de Rham cohomology
+of algebraic varieties}}, Publ.\ Math.\ IH\'ES 29 (1966), 95--103.
+\bibitem{L} Communicated by M.~Lewko,
 \href{https://hexagonmath.org/pdf/2612.01491v1}{\emph{The Rational Simplex Problem of Cheeger and Simons}},
-Hexagon 2612.01491v1, especially Theorem 1.1, Corollary 5.1 and \S6.
-\bibitem{M} B. Mares,
+Hexagon 2612.01491v1.
+\bibitem{M} B.~Mares,
 \href{https://hexagonmath.org/pdf/2612.03158v1}{\emph{A Lean-verified proof of Ramakrishnan's conjecture in degree 3}},
-Hexagon 2612.03158v1, \S4.
+Hexagon 2612.03158v1.
+\bibitem{Lean} B.~Mares, \href{https://github.com/maresb/degree-three-ramakrishnan/tree/519a5cc559930a0b5748609a90c366cbbbf5c9a2}{\emph{Degree-three Ramakrishnan}},
+revision \texttt{519a5cc}. See also its
+\href{https://github.com/maresb/degree-three-ramakrishnan/blob/519a5cc559930a0b5748609a90c366cbbbf5c9a2/PORTING.md}{porting notes}.
 \bibitem{O} OpenAI,
 \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/382.md}{\emph{Arithmetic tensor geometry, periods and transcendence}},
-Lean library, 2026, revision cited in \cite{M}.
-\bibitem{Lean} B. Mares, \href{https://github.com/maresb/degree-three-ramakrishnan/tree/519a5cc559930a0b5748609a90c366cbbbf5c9a2}{\emph{Degree-three Ramakrishnan}}, revision
-\texttt{519a5cc}. See
-\src{Q23Paths}{Q23Paths},
-\src{Q23Rows}{Q23Rows},
-\src{Q23Rogers}{Q23Rogers},
-\src{RamakrishnanBlocks}{Ramakrishnan.blocks\_conjugate}
-and \src{Q23Transport}{Q23.transport\_pre}.
-\bibitem{SP} E. Su\'arez-Peir\'o, \href{https://msp.org/pjm/2000/194-1/pjm-v194-n1-p15-p.pdf}{\emph{A Schl\"afli differential formula for simplices in semi-Riemannian hyperquadrics, Gauss--Bonnet formulas for simplices in the de Sitter sphere and the dual volume of a hyperbolic simplex}}, Pacific J. Math. 194 (2000), p.~229.
+Lean library, 2026, revision \texttt{d8a83e9}.
 \end{thebibliography}
 \endgroup
 \end{document}

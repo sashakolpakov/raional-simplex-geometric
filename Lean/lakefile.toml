@@ -1,0 +1,14 @@
+name = "eight-chambers"
+version = "2.0.0"
+defaultTargets = ["EightChambers"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "degree-three-ramakrishnan"
+git = "https://github.com/maresb/degree-three-ramakrishnan.git"
+rev = "519a5cc559930a0b5748609a90c366cbbbf5c9a2"
+
+[[lean_lib]]
+name = "EightChambers"
