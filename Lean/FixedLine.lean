@@ -1,25 +1,20 @@
-import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.Index
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
 # The commutator and the fixed line test
 
-The geometric and Galois inputs are explicit hypotheses, as is the
-implication from Corollary 7.2. The proof below checks the affine arithmetic,
-the spanning condition over every finite-index subgroup and the inference
-about the volume fraction. In the application R = ℤ₂, K = ℚ₂ and L = ℂ.
+The commutator, its nonzero residue and the spanning condition over
+every finite-index subgroup. Dyadic.lean constructs the input from
+the covers, and Arithmetic.lean supplies the fixed line implication.
 -/
 
 set_option autoImplicit false
 
 namespace FixedLine
 
-variable {G R K L : Type*} [Group G] [CommRing R] [Field K] [CharZero K]
-  [Field L] [CharZero L]
+variable {G R K : Type*} [Group G] [CommRing R] [Field K] [CharZero K]
 
 def comm (σ τ : G) : G := σ * τ * σ⁻¹ * τ⁻¹
 
@@ -114,29 +109,4 @@ theorem row_spans (hs : D.s σ = 25) (ht : D.s τ = -1) (htate : D.t σ = 25)
   rw [hd, add_zero] at e₀
   exact ⟨e₀, hb, hd⟩
 
-/-- The specialized implication of OpenAI's fixed line test. -/
-def FixedLineTest (ι : R →+* K) (J T : L) : Prop :=
-  Spanning D ι → ∀ a b d : L, IsAlgebraic ℚ a → IsAlgebraic ℚ b →
-    IsAlgebraic ℚ d → a + b * J + d * T = 0 → a = 0 ∧ b = 0 ∧ d = 0
-
-/-- For P = π² the two period entries after 1 are J = -8V and T = -4P. -/
-theorem volume_fraction (hs : D.s σ = 25) (ht : D.s τ = -1) (htate : D.t σ = 25)
-    (red : R →+* ZMod 8) (hc : ∃ u : R, D.c σ = 2 + 4 * u)
-    (ι : R →+* K) (hi : Function.Injective ι) (V P : L) (hP : P ≠ 0)
-    (test : FixedLineTest D ι (-8 * V) (-4 * P)) :
-    Transcendental ℚ (V / (2 * P)) := by
-  intro h
-  have hfour : IsAlgebraic ℚ (4 : L) := by
-    simpa using (isAlgebraic_natCast (R := ℚ) (A := L) 4)
-  have he : (0 : L) + 1 * (-8 * V) + (-(4 * (V / (2 * P)))) * (-4 * P) = 0 := by
-    field_simp
-    ring
-  have result := test (row_spans D σ τ hs ht htate red hc ι hi)
-    _ _ _ isAlgebraic_zero isAlgebraic_one (hfour.mul h).neg he
-  exact one_ne_zero result.2.1
-
 end FixedLine
-
-#print axioms FixedLine.comm_mod_eight
-#print axioms FixedLine.row_spans
-#print axioms FixedLine.volume_fraction

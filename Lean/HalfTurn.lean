@@ -136,5 +136,3 @@ theorem shift (m δ ℓ t : G) (hm : P.D m = 0)
   · exact ⟨n + k, by rw [hk, h.1]; ring⟩
 
 end HalfTurn
-
-#print axioms HalfTurn.shift

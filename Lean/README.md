@@ -1,102 +1,87 @@
-# Lean verification of *Eight chambers and a hyperbolic tetrahedron*
+# Lean formalization of the semicircle proof
 
-For [Hexagon v4](https://hexagonmath.org/2612.10892v4), see the
-[standalone FixedLine project](FixedLine/). The modules below accompany
-[Hexagon v3](https://hexagonmath.org/2612.10892v3) and use a different proof.
+This project follows [Hexagon 2612.10892v4](https://hexagonmath.org/2612.10892v4).
+The [paper](../simplex.pdf) and the [Lean entry point](Simplex.lean) use
+the same tetrahedron, with edge order $01,02,03,12,13,23$.
 
-The main statements are in [EightChambers.lean](EightChambers.lean).
-The comparison result is imported with its proof. The application to
-the tetrahedron has geometric hypotheses, listed below.
+$$
+\left(\frac{\pi}{2},\frac{\pi}{3},\frac{\pi}{3},
+      \frac{\pi}{3},\frac{\pi}{3},\frac{4\pi}{5}\right)
+$$
 
-## Build
+**Scope.** The formalization proves the following implications under
+the geometric hypotheses listed below.
 
-Install Lean through elan. From this directory, run
+- `RationalSimplex.published` proves linear independence of $1,V,\pi^2$
+  over the algebraic numbers in $\mathbb C$ and transcendence of the
+  real number $V/(2\pi^2)$.
+- `RationalSimplex.counterexample` exhibits a matrix of four independent
+  unit face normals. It proves that all six angles are rational multiples
+  of $\pi$ and that no rational number equals the volume fraction.
+
+## Reproduce the checks
+
+Use the pinned Lean 4.35.0-rc2 toolchain and Lake manifest. From
+the `Lean` directory run
 
 ```sh
+export LEAN_NUM_THREADS=1
 lake exe cache get
-LEAN_NUM_THREADS=2 lake build
-LEAN_NUM_THREADS=1 lake env lean Audit.lean
+lake build
+lake env lean -j1 Audit.lean
 ```
 
-The toolchain is Lean 4.35.0-rc2. Keep the checked-in Lake manifest to
-reproduce the pinned dependencies. The first command downloads Mathlib’s
-build cache. A first build also compiles approximately 3,000 modules of
-OpenAI’s library from source. This can take several hours. The example
-limits parallelism to reduce memory use. On a machine with little free
-memory, use `LEAN_NUM_THREADS=1`.
+The first build can take hours because it compiles the imported OpenAI
+library after fetching the Mathlib cache. The commands limit Lean's
+parallelism to reduce memory use. [Audit.lean](Audit.lean) prints the
+types of the main theorems, the definitions of their inputs and the
+axioms used in their proofs. Both main theorems report only
+`propext`, `Classical.choice` and `Quot.sound`. Their types also list
+the geometric inputs detailed below.
 
-[Audit.lean](Audit.lean) reports the axioms used by the imported comparison
-theorem and by the local results. The expected list contains only Lean’s
-`propext`, `Classical.choice` and `Quot.sound`. Inspecting the types of
-the theorems separately is essential because their explicit hypotheses
-do not appear in the axiom list.
+## Proof map
 
-## What the theorems say
+| Paper | Lean files | What Lean checks |
+| --- | --- | --- |
+| §1 | [Geometry](Geometry.lean), [Cone](Cone.lean) | Explicit normals, Gram matrix, complementary edges, angle values, the inverse Gram calculation, continuity of volume and the degenerate endpoint |
+| §§1–2 | [Parameter](Parameter.lean), [Schlafli](Schlafli.lean), [Simplex](Simplex.lean) | The moving endpoint, differentiation of the logarithmic integral, the arctangent primitive and the oriented diameter identity $J=-8V$ given Schläfli’s formula |
+| §3 | [Action](Action.lean) | Extension from meridians to loops, the affine action (5), the cocycle, the commutator detecting the double word and parity at the two punctures |
+| §4 | [HalfTurn](HalfTurn.lean), [Dyadic](Dyadic.lean), [FixedLine](FixedLine.lean) | The sign of the square root, the half-turn on the cover, reduction modulo four and eight, and spanning over every finite-index subgroup |
+| §§4–5 | [Arithmetic](Arithmetic.lean), [Conclusion](Conclusion.lean) | The fixed line implication from the imported theorem, rescaling the periods and both conclusions over the specified fields |
 
-[Comparison.lean](EightChambers/Comparison.lean) proves
-`rational_period_multiples` for two frames of a common geometric cell,
-in any degree. The embeddings are related by an automorphism of the
-complex numbers and the frames have the same algebraic de Rham basis.
-The rational Betti bases may differ. If one column of the inverse period
-matrix consists of rational multiples of a scalar, the corresponding
-column at the second embedding also consists of rational multiples of
-a scalar. The proof transports the rational Betti line. Section 4 of
-the [v3 paper](https://hexagonmath.org/pdf/2612.10892v3) needs only the weaker conclusion that the
-second column lies on a real line.
+## What the written proof supplies
 
-`irrational_volume_fraction` specializes this to degree three and rank
-eight over an algebraic extension of the rationals. In the notation of
-the paper, `r.period` is $P$ and `r.period⁻¹` is $I$. The hypothesis
-[`VolumeData`](EightChambers/Periods.lean) identifies a column of $I$
-at each embedding. It specifies the following equalities.
+1. **Schläfli’s differential formula.** We define the spherical fraction
+   by the fraction of the Euclidean unit ball cut out by the same four
+   homogeneous inequalities. For this explicit family, `RationalSimplex.Schlafli`
+   assumes the derivative of volume is minus half the length of edge $23$.
+   The parameter is $\pi-\theta_{23}$.
+2. **Paths and covers.** `PathAction.Data` specifies loop coordinates
+   satisfying (3), the meridians and their density, the winding and
+   inertia data, and the action on the reference path. `Dyadic.Covers`
+   supplies the two arithmetic elements, the lifted path relation after
+   filling a meridian, the reflected loop formula and the action on the
+   two sheets of the square root. Constructing these objects from the
+   punctured line is part of the paper.
+3. **Period realization.** `Periods.Compatible` requires geometric
+   comparison data after adjoining the algebraic coefficients of a
+   possible relation. `Periods.Presentation` specifies a rational row,
+   three de Rham classes and their evaluations on the row and its
+   arithmetic translates. These are the entries of (2) with the extra
+   Tate coordinate. The paper supplies the relative cohomology,
+   the comparison with paths and the identification of the semicircle
+   with the diameter used for `RationalSimplex.J`.
 
-* At the spherical embedding the sum of the eight chamber periods is
-  $c=\pi^2/\sqrt{\det H_+}$. The six projected lune sums are the
-  corresponding angle fractions times $c$. The first chamber integral is
-  the explicit simplex integral of $1/q_+^2$.
-* At the other embedding a rational cycle has period equal to the simplex
-  integral of $1/q_-^2$. For each complex matrix $C$ with $C^t H_- C=I$,
-  a rational cycle has period $2\pi^2\det C$.
+## Arithmetic dependency
 
-The proof constructs a suitable $C$ and proves the first of the two
-conjugate periods positive and the second nonreal. It also proves
-that rationality of the spherical volume fraction would make these
-periods rational multiples of a common scalar.
+The paper invokes [OpenAI’s Corollary 7.2](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=40).
+Lean derives the needed implication from the
+[fixed part of OpenAI’s Theorem D](https://github.com/maresb/degree-three-ramakrishnan/blob/519a5cc559930a0b5748609a90c366cbbbf5c9a2/OAI/NumberTheory/Transcendence/MumfordTate/D/Basic.lean#L47-L61).
+A rational row on which a period vanishes belongs to a rational kernel.
+The imported theorem makes its scalar extension stable under the
+arithmetic action. The spanning calculation then forces the coefficients
+of the proposed relation to vanish.
 
-`transcendental_volume_fraction` adds the hypothesis that the vector
-of vertex coefficients has algebraic de Rham coordinates. It uses the
-transcendence of $\pi$ proved in OpenAI’s library. [AlgebraicLine.lean](EightChambers/AlgebraicLine.lean)
-gives the general argument for an algebraic parameter on a period line,
-and [Parameter.lean](EightChambers/Parameter.lean) computes this parameter
-as twice the spherical volume fraction.
-
-## Geometry
-
-* [Geometry.lean](EightChambers/Geometry.lean) computes the Gram matrices,
-  congruences, angle cosines, inverse signs and complex change of basis.
-* [Integral.lean](EightChambers/Integral.lean) defines the two integrals
-  on the compact affine simplex and proves their positivity.
-  [Jacobian.lean](EightChambers/Jacobian.lean) relates these integrals to
-  the absolute Gram determinant of the radial unit normal and the three
-  partial derivatives.
-* [Retraction.lean](EightChambers/Retraction.lean) and
-  [Quotient.lean](EightChambers/Quotient.lean) give the wall-preserving
-  deformation in the model of normalized lifts modulo sign.
-* [Chambers.lean](EightChambers/Chambers.lean) gives the rational basis
-  change and its inverse in chamber coordinates.
-  [Faces.lean](EightChambers/Faces.lean) verifies cancellation of the
-  boundary signs and the vertex coefficients.
-
-The paper supplies the construction of the relative cell and its frames,
-the identification of the normalized model with the quadric complement,
-the homology calculation giving the chamber cycles, and the evaluations
-of the comparison pairing on the form and the vertex cocycle. The Lean
-project does not yet construct witnesses for these inputs.
-
-## Provenance
-
-The import is OpenAI’s [`HComparisonTheorem.assembled`](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Proofs/GeometricPeriodFields.lean#L1749-L1758),
-together with [`ArchTheory.assembled`](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/Proofs/GeometricPeriodFields.lean#L907-L912).
-Lake obtains OpenAI’s library through [Ben Mares’s port](https://github.com/maresb/degree-three-ramakrishnan/blob/519a5cc559930a0b5748609a90c366cbbbf5c9a2/PORTING.md).
-The imports use the `OAI` modules. No result on the Bloch group or
-Ramakrishnan’s conjecture is required.
+Lake obtains the `OAI` modules through
+[Ben Mares’s pinned port](https://github.com/maresb/degree-three-ramakrishnan/blob/519a5cc559930a0b5748609a90c366cbbbf5c9a2/PORTING.md).
+The proof uses no result about the Bloch group or Ramakrishnan’s conjecture.

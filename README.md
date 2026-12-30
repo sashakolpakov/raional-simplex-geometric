@@ -2,7 +2,7 @@
 
 Alexander Kolpakov · 29 December 2026
 
-**[Read the published paper (PDF)](simplex.pdf)** · [Hexagon 2612.10892v4](https://hexagonmath.org/2612.10892v4) · [LaTeX source](simplex.tex) · [Python checks](check.py) · [Lean checks](Lean/FixedLine/README.md)
+**[Read the published paper (PDF)](simplex.pdf)** · [Hexagon 2612.10892v4](https://hexagonmath.org/2612.10892v4) · [LaTeX source](simplex.tex) · [Python checks](check.py) · [Lean formalization](Lean/README.md)
 
 Cheeger and Simons asked whether a spherical tetrahedron whose dihedral
 angles are all rational multiples of $\pi$ must occupy a rational fraction
@@ -79,14 +79,12 @@ The [Python script](check.py) checks the geometric and arithmetic
 identities symbolically and verifies $J=-8V$ by independent numerical
 integration.
 
-The **[v4 Lean project](Lean/FixedLine/README.md)** uses only Mathlib.
-It checks the square-root and half-turn calculations, the spanning
-argument and the final deduction. It takes the fixed line test and
-geometric inputs as explicit hypotheses.
-
-The separate [EightChambers Lean project](Lean/README.md) accompanies
-v3. It imports the comparison theorem with its proof and assumes the
-geometric identifications of the periods.
+The [Lean project](Lean/README.md) follows Hexagon v4. Its
+[main theorems](Lean/Simplex.lean) give both the linear independence
+statement and the counterexample under explicit geometric hypotheses.
+It derives the fixed line implication from OpenAI’s formalized Theorem D.
+The [audit](Lean/Audit.lean) reports the assumptions and kernel axioms.
+The earlier approaches above are included here for context.
 
 ## Related work and attribution
 
