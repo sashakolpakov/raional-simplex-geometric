@@ -49,10 +49,10 @@ the ten puncture orders, the loop and half-turn formulas, the square
 root, the commutator and the determinant. Independent numerical
 integration checks the sign and normalization of $J=-8V$.
 
-The [Lean project for v4](Lean/FixedLine/README.md) verifies the affine
-calculation, the spanning argument and the final deduction with
-explicit hypotheses. The fixed line test and the construction of the
-periods are supplied by the written argument.
+The [Lean project for v4](Lean/FixedLine/README.md) checks the square-root
+and half-turn calculations, the affine action’s consequences, the
+spanning argument and the final deduction under explicit hypotheses.
+The written argument constructs the periods and applies the fixed line test.
 
 [Hexagon v3](https://hexagonmath.org/2612.10892v3) used eight chambers
 and a hyperbolic conjugate. Its [Lean files](Lean/README.md) remain
