@@ -2,40 +2,71 @@
 
 Alexander Kolpakov · 29 December 2026
 
-[Hexagon 2612.10892v4](https://hexagonmath.org/2612.10892v4) · [Paper](simplex.pdf) · [LaTeX](simplex.tex) · [Lean](Lean/FixedLine/) · [Python](check.py)
+**[Read the published paper (PDF)](simplex.pdf)** · [Hexagon 2612.10892v4](https://hexagonmath.org/2612.10892v4) · [LaTeX source](simplex.tex) · [Python checks](check.py) · [Lean checks](Lean/FixedLine/README.md)
 
 Cheeger and Simons asked whether a spherical tetrahedron whose dihedral
 angles are all rational multiples of $\pi$ must occupy a rational fraction
-of the three-sphere. For the following angles, in edge order
-$01,02,03,12,13,23$, the fraction is transcendental.
+of the unit three-sphere.
+
+**The answer is no.** Let $V$ be the volume of the tetrahedron with the
+following dihedral angles in edge order $01,02,03,12,13,23$.
 
 $$
-\left(\frac\pi2,\frac\pi3,\frac\pi3,\frac\pi3,\frac\pi3,\frac{4\pi}5\right).
+\left(\frac{\pi}{2},\frac{\pi}{3},\frac{\pi}{3},\frac{\pi}{3},\frac{\pi}{3},\frac{4\pi}{5}\right)
 $$
 
-## The proof
+The tetrahedron occupies about 2.234% of the sphere. Its exact volume
+fraction $V/(2\pi^2)$ is **transcendental**. In fact, $1,V,\pi^2$ are
+linearly independent over the algebraic numbers.
 
-Schläfli’s formula expresses $-8V$ as the integral of
-$\log r(u)\,du/u$ along the upper unit semicircle from $1$ to $-1$.
-The rational function satisfies $r(-u)=1/r(u)$ and
-$r(0)=r(1)=r(-1)=1$. The half-turn lets us compute the effect of
-a Galois automorphism by following a square root along one radius.
+## The published proof · Hexagon v4
 
-The calculation gives a translation by $4$ modulo $8$. Its positive
-powers remain nonzero over the field of 2-adic numbers. This proves
-the spanning hypothesis of [OpenAI’s fixed line test, Corollary 7.2](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=40).
-The test gives linear independence of $1,V,\pi^2$ over the algebraic
-numbers. Section 5 verifies the cohomological hypotheses.
+**From a tetrahedron to a semicircle (§§1–2).** Vary only the angle at
+edge $23$. Schläfli’s formula relates the change in volume to the length
+of that edge. A substitution gives an integral along the upper unit
+semicircle $\alpha$ from $1$ to $-1$.
 
-The [paper communicated by Mark Lewko](https://hexagonmath.org/pdf/2612.01491v1)
-gives a counterexample with three right angles. See also [Ben Mares’s
-proof of the degree-three case of Ramakrishnan’s conjecture](https://hexagonmath.org/pdf/2612.03158v1).
-No priority is claimed for the negative answer to the Rational Simplex Problem.
+$$
+J=\int_\alpha \log r(u)\,\frac{du}{u}=-8V.
+$$
+
+**The half-turn (§§3–4).** Since $r(-u)=1/r(u)$, we can study the
+Galois action on the semicircle by following a square root along one
+radius. The sign change of $\sqrt{2}$ shows that a commutator shifts
+a $2$-adic coordinate by $c\equiv 4\pmod{8}$.
+
+**The transcendence step (§§4–5).** The translation and a scaling
+produce three linearly independent Galois translates of a single row.
+This remains true over every finite extension of the field of definition,
+which verifies the spanning condition in
+[OpenAI’s fixed line test, Corollary 7.2](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=40).
+This is the only transcendence result the proof invokes. Section 5
+checks its cohomological hypotheses.
+
+## Other arguments for the same tetrahedron
+
+- **[Eight chambers (Hexagon v3)](https://hexagonmath.org/pdf/2612.10892v3).**
+  Six spherical lunes relate the volumes of the eight chambers cut out
+  by the face planes in projective space. Rationality would force the
+  conjugate periods onto one real line. The hyperbolic conjugate gives a
+  positive real period and a complex sphere gives a nonzero purely
+  imaginary one.
+- **[Six dilogarithms (Hexagon v1)](https://hexagonmath.org/pdf/2612.10892v1).**
+  One formula gives $V$ for the spherical tetrahedron and $i$ times the
+  volume of its compact hyperbolic conjugate, whose last angle is $2\pi/5$.
+  If the spherical fraction were rational, Mares’s transport argument
+  would force the hyperbolic volume to vanish.
+- **[Three dilogarithms (early draft)](https://github.com/sashakolpakov/raional-simplex-geometric/blob/81e8e1c6fd00d28745e23ee3a240a714449f29fe/simplex.pdf).**
+  A Gaussian integral leads to three dilogarithms at powers of a single
+  algebraic unit. At a conjugate embedding the arguments lie on the unit
+  circle. The weighted sum has positive imaginary part, whereas rationality
+  would make it real by Mares’s argument.
 
 ## Verification
 
-To reproduce the paper and run the checks, install pdfLaTeX, Python 3,
-SymPy and mpmath. From the root of the repository run
+With pdfLaTeX, Python 3, SymPy and mpmath installed, run the following
+from the repository root. The temporary directory keeps the published
+PDF intact.
 
 ```sh
 build_dir=$(mktemp -d)
@@ -44,21 +75,25 @@ pdflatex -halt-on-error -output-directory="$build_dir" simplex.tex
 python3 check.py
 ```
 
-The symbolic checks cover the Gram matrix, the differential identity,
-the ten puncture orders, the loop and half-turn formulas, the square
-root, the commutator and the determinant. Independent numerical
-integration checks the sign and normalization of $J=-8V$.
+The [Python script](check.py) checks the geometric and arithmetic
+identities symbolically and verifies $J=-8V$ by independent numerical
+integration.
 
-The [Lean project for v4](Lean/FixedLine/README.md) checks the square-root
-and half-turn calculations, the affine action’s consequences, the
-spanning argument and the final deduction under explicit hypotheses.
-The written argument constructs the periods and applies the fixed line test.
+The **[v4 Lean project](Lean/FixedLine/README.md)** uses only Mathlib.
+It checks the square-root and half-turn calculations, the spanning
+argument and the final deduction. It takes the fixed line test and
+geometric inputs as explicit hypotheses.
 
-[Hexagon v3](https://hexagonmath.org/2612.10892v3) used eight chambers
-and a hyperbolic conjugate. Its [Lean files](Lean/README.md) remain
-available separately. The project for v4 depends only on Mathlib.
+The separate [EightChambers Lean project](Lean/README.md) accompanies
+v3. It imports the comparison theorem with its proof and assumes the
+geometric identifications of the periods.
 
-## License and provenance
+## Related work and attribution
+
+The [paper communicated by Mark Lewko](https://hexagonmath.org/pdf/2612.01491v1)
+gives a counterexample with three right angles. See also [Ben Mares’s
+proof of the degree-three case of Ramakrishnan’s conjecture](https://hexagonmath.org/pdf/2612.03158v1).
+No priority is claimed for the negative answer to the Rational Simplex Problem.
 
 The manuscript is distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The acknowledgments describe the use of OpenAI’s Codex in developing
