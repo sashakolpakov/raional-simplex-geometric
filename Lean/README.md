@@ -1,7 +1,8 @@
 # Lean verification of *Eight chambers and a hyperbolic tetrahedron*
 
-This project accompanies the [Hexagon paper](https://hexagonmath.org/2612.10892)
-on the Rational Simplex Problem of Cheeger and Simons.
+For [Hexagon v4](https://hexagonmath.org/2612.10892v4), see the
+[standalone FixedLine project](FixedLine/). The modules below accompany
+[Hexagon v3](https://hexagonmath.org/2612.10892v3) and use a different proof.
 
 The main statements are in [EightChambers.lean](EightChambers.lean).
 The comparison result is imported with its proof. The application to
@@ -40,7 +41,7 @@ The rational Betti bases may differ. If one column of the inverse period
 matrix consists of rational multiples of a scalar, the corresponding
 column at the second embedding also consists of rational multiples of
 a scalar. The proof transports the rational Betti line. Section 4 of
-the [paper](../simplex.pdf) needs only the weaker conclusion that the
+the [v3 paper](https://hexagonmath.org/pdf/2612.10892v3) needs only the weaker conclusion that the
 second column lies on a real line.
 
 `irrational_volume_fraction` specializes this to degree three and rank
