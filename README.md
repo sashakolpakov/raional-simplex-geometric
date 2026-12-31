@@ -1,5 +1,7 @@
 # A geometric approach to the Rational Simplex Problem
 
+[![Paperlane Lean: builds](https://pragyaangaur.dev/paperlane/lean/sashakolpakov/raional-simplex-geometric.svg)](https://pragyaangaur.dev/paperlane/lean/sashakolpakov/raional-simplex-geometric.html)
+
 Alexander Kolpakov · 29 December 2026
 
 **[Read the published paper (PDF)](simplex.pdf)** · [Hexagon 2612.10892v4](https://hexagonmath.org/2612.10892v4) · [LaTeX source](simplex.tex) · [Python checks](check.py) · [Lean formalization](Lean/README.md)
